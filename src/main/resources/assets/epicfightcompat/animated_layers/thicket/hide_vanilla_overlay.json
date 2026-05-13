@@ -1,0 +1,4 @@
+{
+  "layer_type": "epicfight:invisible",
+  "target_layer": "com.faboslav.variantsandventures.common.client.render.entity.feature.ThicketOverlayFeatureRenderer"
+}
