@@ -52,6 +52,13 @@ ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
+modId = "illagerinvasion"
+type = "optional"
+versionRange = "${illagerinvasion_version_range}"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
 modId = "irons_spellbooks"
 type = "optional"
 versionRange = "${irons_spellbooks_version_range}"

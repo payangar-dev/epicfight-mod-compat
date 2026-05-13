@@ -3,6 +3,7 @@ package com.payangar.epicfightcompat.compat;
 import com.payangar.epicfightcompat.EpicFightCompat;
 import com.payangar.epicfightcompat.compat.eternalnether.EternalNetherModule;
 import com.payangar.epicfightcompat.compat.guardvillagers.GuardVillagersModule;
+import com.payangar.epicfightcompat.compat.illagerinvasion.IllagerInvasionModule;
 import com.payangar.epicfightcompat.compat.ironsspellbooks.IronsSpellbooksModule;
 import com.payangar.epicfightcompat.compat.simplymore.SimplyMoreModule;
 import com.payangar.epicfightcompat.compat.simplyswords.SimplySwordsModule;
@@ -17,6 +18,7 @@ public final class CompatRegistry {
             new VariantsAndVenturesModule(),
             new GuardVillagersModule(),
             new EternalNetherModule(),
+            new IllagerInvasionModule(),
             new IronsSpellbooksModule(),
             new SimplySwordsModule(),
             new SimplyMoreModule()
