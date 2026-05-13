@@ -101,6 +101,11 @@ dependencies {
     // CurseForge: https://www.curseforge.com/minecraft/mc-mods/variants-and-ventures
     compileOnly "curse.maven:variants-and-ventures-${variantsandventures_curse_project_id}:${variantsandventures_curse_file_id}"
     localRuntime "curse.maven:variants-and-ventures-${variantsandventures_curse_project_id}:${variantsandventures_curse_file_id}"
+
+    // Eternal Nether — optional compat target. Same gating as the others.
+    // CurseForge: https://www.curseforge.com/minecraft/mc-mods/eternal-nether
+    compileOnly "curse.maven:eternal-nether-${eternalnether_curse_project_id}:${eternalnether_curse_file_id}"
+    localRuntime "curse.maven:eternal-nether-${eternalnether_curse_project_id}:${eternalnether_curse_file_id}"
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -117,6 +122,7 @@ tasks.named('processResources', ProcessResources).configure {
             epicfight_version_range: epicfight_version_range,
             guardvillagers_version_range: guardvillagers_version_range,
             variantsandventures_version_range: variantsandventures_version_range,
+            eternalnether_version_range: eternalnether_version_range,
     ]
     inputs.properties replaceProperties
 

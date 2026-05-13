@@ -43,3 +43,10 @@ type = "optional"
 versionRange = "${guardvillagers_version_range}"
 ordering = "AFTER"
 side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "eternalnether"
+type = "optional"
+versionRange = "${eternalnether_version_range}"
+ordering = "AFTER"
+side = "BOTH"
