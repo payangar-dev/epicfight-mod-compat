@@ -89,6 +89,18 @@ dependencies {
     // Epic Fight — required runtime + compile dependency (published on Modrinth)
     // Modrinth project: https://modrinth.com/mod/epic-fight
     implementation "maven.modrinth:epic-fight:${epicfight_maven_version}"
+
+    // Guard Villagers — optional compat target. Compile-only so the mod
+    // stays runnable without it; the guardvillagers module is gated on
+    // ModList.isLoaded("guardvillagers") at runtime.
+    // CurseForge: https://www.curseforge.com/minecraft/mc-mods/guard-villagers
+    compileOnly "curse.maven:guard-villagers-${guardvillagers_curse_project_id}:${guardvillagers_curse_file_id}"
+    localRuntime "curse.maven:guard-villagers-${guardvillagers_curse_project_id}:${guardvillagers_curse_file_id}"
+
+    // Variants & Ventures — optional compat target. Same gating as Guard Villagers.
+    // CurseForge: https://www.curseforge.com/minecraft/mc-mods/variants-and-ventures
+    compileOnly "curse.maven:variants-and-ventures-${variantsandventures_curse_project_id}:${variantsandventures_curse_file_id}"
+    localRuntime "curse.maven:variants-and-ventures-${variantsandventures_curse_project_id}:${variantsandventures_curse_file_id}"
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -103,6 +115,8 @@ tasks.named('processResources', ProcessResources).configure {
             neoforge_version_range: neoforge_version_range,
             loader_version_range  : loader_version_range,
             epicfight_version_range: epicfight_version_range,
+            guardvillagers_version_range: guardvillagers_version_range,
+            variantsandventures_version_range: variantsandventures_version_range,
     ]
     inputs.properties replaceProperties
 

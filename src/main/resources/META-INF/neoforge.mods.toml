@@ -33,6 +33,13 @@ side = "BOTH"
 [[dependencies."${mod_id}"]]
 modId = "variantsandventures"
 type = "optional"
-versionRange = "[1.0.0,)"
+versionRange = "${variantsandventures_version_range}"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "guardvillagers"
+type = "optional"
+versionRange = "${guardvillagers_version_range}"
 ordering = "AFTER"
 side = "BOTH"
