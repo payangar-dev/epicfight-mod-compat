@@ -1,0 +1,40 @@
+package com.payangar.epicfightcompat.compat;
+
+import com.payangar.epicfightcompat.EpicFightCompat;
+import com.payangar.epicfightcompat.compat.eternalnether.EternalNetherModule;
+import com.payangar.epicfightcompat.compat.guardvillagers.GuardVillagersModule;
+import com.payangar.epicfightcompat.compat.ironsspellbooks.IronsSpellbooksModule;
+import com.payangar.epicfightcompat.compat.simplymore.SimplyMoreModule;
+import com.payangar.epicfightcompat.compat.simplyswords.SimplySwordsModule;
+import com.payangar.epicfightcompat.compat.variantsandventures.VariantsAndVenturesModule;
+import net.neoforged.fml.ModList;
+
+import java.util.List;
+import java.util.function.Consumer;
+
+public final class CompatRegistry {
+    private static final List<CompatModule> MODULES = List.of(
+            new VariantsAndVenturesModule(),
+            new GuardVillagersModule(),
+            new EternalNetherModule(),
+            new IronsSpellbooksModule(),
+            new SimplySwordsModule(),
+            new SimplyMoreModule()
+    );
+
+    private CompatRegistry() {}
+
+    public static void forEachActive(Consumer<CompatModule> action) {
+        ModList modList = ModList.get();
+        for (CompatModule module : MODULES) {
+            if (!modList.isLoaded(module.requiredModId())) {
+                continue;
+            }
+            try {
+                action.accept(module);
+            } catch (Exception e) {
+                EpicFightCompat.LOGGER.error("Compat module '{}' failed", module.requiredModId(), e);
+            }
+        }
+    }
+}

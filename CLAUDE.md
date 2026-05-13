@@ -92,7 +92,7 @@ Exception au principe "un sous-package par mod cible" : ces fichiers `item_keywo
 ## Architecture du mod
 
 ```
-io.fruggr.epicfightcompat
+com.payangar.epicfightcompat
 ├─ EpicFightCompat                        # Main class, dispatche les events EF
 ├─ compat
 │  ├─ CompatModule                        # Interface contrat d'un module par mod
