@@ -1,0 +1,143 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to publish (e.g. 0.2.0). Injected as -Pmod_version= and as the Modrinth/CurseForge version.'
+        required: true
+      publish_modrinth:
+        description: 'Publish to Modrinth'
+        type: boolean
+        default: true
+      publish_curseforge:
+        description: 'Publish to CurseForge'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve version
+        id: version
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "version=${{ inputs.version }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        run: ./gradlew build -Pmod_version=${{ steps.version.outputs.version }}
+
+      - name: Generate changelog
+        run: |
+          CURRENT_TAG="v${{ steps.version.outputs.version }}"
+          PREV_TAG=$(git tag --sort=-v:refname | grep -v "^${CURRENT_TAG}$" | head -n 1)
+          if [ -z "$PREV_TAG" ]; then
+            git log --pretty=format:"- %s" HEAD > changelog.txt
+          else
+            git log --pretty=format:"- %s" "${PREV_TAG}..HEAD" > changelog.txt
+          fi
+
+      - name: Stage artifacts
+        run: |
+          mkdir -p artifacts
+          VERSION="${{ steps.version.outputs.version }}"
+          JAR="build/libs/epicfightcompat-${VERSION}-mc1.21.1-neoforge.jar"
+          SOURCES="build/libs/epicfightcompat-${VERSION}-mc1.21.1-neoforge-sources.jar"
+          cp "$JAR" artifacts/
+          if [ -f "$SOURCES" ]; then cp "$SOURCES" artifacts/; fi
+          cp changelog.txt artifacts/
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-artifacts
+          path: artifacts/
+
+      - name: Create GitHub Release
+        if: github.event_name == 'push'
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Epic Fight Compat v${{ steps.version.outputs.version }}
+          body_path: artifacts/changelog.txt
+          files: |
+            artifacts/epicfightcompat-${{ steps.version.outputs.version }}-mc1.21.1-neoforge.jar
+            artifacts/epicfightcompat-${{ steps.version.outputs.version }}-mc1.21.1-neoforge-sources.jar
+
+  publish-modrinth:
+    needs: build
+    if: ${{ github.event_name == 'push' || inputs.publish_modrinth }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: release-artifacts
+          path: artifacts/
+
+      - name: Publish to Modrinth
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: ${{ vars.MODRINTH_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: artifacts/epicfightcompat-${{ needs.build.outputs.version }}-mc1.21.1-neoforge.jar
+          name: Epic Fight Compat ${{ needs.build.outputs.version }} (NeoForge)
+          version: ${{ needs.build.outputs.version }}+neoforge
+          version-type: release
+          loaders: neoforge
+          game-versions: 1.21.1
+          java: 21
+          changelog-file: artifacts/changelog.txt
+          dependencies: |
+            epic-fight(required)
+
+  publish-curseforge:
+    needs: build
+    if: ${{ github.event_name == 'push' || inputs.publish_curseforge }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: release-artifacts
+          path: artifacts/
+
+      - name: Publish to CurseForge
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          curseforge-id: ${{ vars.CURSEFORGE_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: artifacts/epicfightcompat-${{ needs.build.outputs.version }}-mc1.21.1-neoforge.jar
+          name: Epic Fight Compat ${{ needs.build.outputs.version }} (NeoForge)
+          version: ${{ needs.build.outputs.version }}+neoforge
+          version-type: release
+          loaders: neoforge
+          game-versions: 1.21.1
+          java: 21
+          changelog-file: artifacts/changelog.txt
+          dependencies: |
+            epic-fight(required)
