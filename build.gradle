@@ -132,6 +132,7 @@ tasks.named('processResources', ProcessResources).configure {
             irons_spellbooks_version_range: irons_spellbooks_version_range,
             simplyswords_version_range: simplyswords_version_range,
             simplymore_version_range: simplymore_version_range,
+            mowziesmobs_version_range: mowziesmobs_version_range,
     ]
     inputs.properties replaceProperties
 

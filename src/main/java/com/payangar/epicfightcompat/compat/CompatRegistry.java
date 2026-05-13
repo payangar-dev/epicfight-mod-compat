@@ -5,6 +5,7 @@ import com.payangar.epicfightcompat.compat.eternalnether.EternalNetherModule;
 import com.payangar.epicfightcompat.compat.guardvillagers.GuardVillagersModule;
 import com.payangar.epicfightcompat.compat.illagerinvasion.IllagerInvasionModule;
 import com.payangar.epicfightcompat.compat.ironsspellbooks.IronsSpellbooksModule;
+import com.payangar.epicfightcompat.compat.mowziesmobs.MowziesMobsModule;
 import com.payangar.epicfightcompat.compat.simplymore.SimplyMoreModule;
 import com.payangar.epicfightcompat.compat.simplyswords.SimplySwordsModule;
 import com.payangar.epicfightcompat.compat.variantsandventures.VariantsAndVenturesModule;
@@ -21,7 +22,8 @@ public final class CompatRegistry {
             new IllagerInvasionModule(),
             new IronsSpellbooksModule(),
             new SimplySwordsModule(),
-            new SimplyMoreModule()
+            new SimplyMoreModule(),
+            new MowziesMobsModule()
     );
 
     private CompatRegistry() {}

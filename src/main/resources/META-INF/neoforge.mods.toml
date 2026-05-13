@@ -78,3 +78,10 @@ type = "optional"
 versionRange = "${simplymore_version_range}"
 ordering = "AFTER"
 side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "mowziesmobs"
+type = "optional"
+versionRange = "${mowziesmobs_version_range}"
+ordering = "AFTER"
+side = "BOTH"
