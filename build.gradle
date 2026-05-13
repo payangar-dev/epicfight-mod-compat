@@ -123,6 +123,7 @@ tasks.named('processResources', ProcessResources).configure {
             guardvillagers_version_range: guardvillagers_version_range,
             variantsandventures_version_range: variantsandventures_version_range,
             eternalnether_version_range: eternalnether_version_range,
+            irons_spellbooks_version_range: irons_spellbooks_version_range,
     ]
     inputs.properties replaceProperties
 
