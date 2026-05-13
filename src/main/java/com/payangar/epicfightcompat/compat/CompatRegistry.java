@@ -1,6 +1,7 @@
 package com.payangar.epicfightcompat.compat;
 
 import com.payangar.epicfightcompat.EpicFightCompat;
+import com.payangar.epicfightcompat.compat.darkerdepths.DarkerDepthsModule;
 import com.payangar.epicfightcompat.compat.eternalnether.EternalNetherModule;
 import com.payangar.epicfightcompat.compat.guardvillagers.GuardVillagersModule;
 import com.payangar.epicfightcompat.compat.illagerinvasion.IllagerInvasionModule;
@@ -23,7 +24,8 @@ public final class CompatRegistry {
             new IronsSpellbooksModule(),
             new SimplySwordsModule(),
             new SimplyMoreModule(),
-            new MowziesMobsModule()
+            new MowziesMobsModule(),
+            new DarkerDepthsModule()
     );
 
     private CompatRegistry() {}

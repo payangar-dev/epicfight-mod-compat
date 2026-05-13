@@ -133,6 +133,7 @@ tasks.named('processResources', ProcessResources).configure {
             simplyswords_version_range: simplyswords_version_range,
             simplymore_version_range: simplymore_version_range,
             mowziesmobs_version_range: mowziesmobs_version_range,
+            darkerdepths_version_range: darkerdepths_version_range,
     ]
     inputs.properties replaceProperties
 

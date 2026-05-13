@@ -85,3 +85,10 @@ type = "optional"
 versionRange = "${mowziesmobs_version_range}"
 ordering = "AFTER"
 side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "darkerdepths"
+type = "optional"
+versionRange = "${darkerdepths_version_range}"
+ordering = "AFTER"
+side = "BOTH"
