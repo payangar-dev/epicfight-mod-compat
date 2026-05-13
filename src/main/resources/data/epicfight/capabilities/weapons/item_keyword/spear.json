@@ -1,0 +1,9 @@
+{
+	"regexes": [
+		"simplyswords:[^_]+_glaive",
+		"simplyswords:[^_]+_halberd",
+		"simplyswords:[^_]+_scythe",
+		"simplymore:[^_]+_lance",
+		"simplymore:[^_]+_quarterstaff"
+	]
+}

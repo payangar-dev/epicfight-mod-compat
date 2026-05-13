@@ -4,6 +4,8 @@ import io.fruggr.epicfightcompat.EpicFightCompat;
 import io.fruggr.epicfightcompat.compat.eternalnether.EternalNetherModule;
 import io.fruggr.epicfightcompat.compat.guardvillagers.GuardVillagersModule;
 import io.fruggr.epicfightcompat.compat.ironsspellbooks.IronsSpellbooksModule;
+import io.fruggr.epicfightcompat.compat.simplymore.SimplyMoreModule;
+import io.fruggr.epicfightcompat.compat.simplyswords.SimplySwordsModule;
 import io.fruggr.epicfightcompat.compat.variantsandventures.VariantsAndVenturesModule;
 import net.neoforged.fml.ModList;
 
@@ -15,7 +17,9 @@ public final class CompatRegistry {
             new VariantsAndVenturesModule(),
             new GuardVillagersModule(),
             new EternalNetherModule(),
-            new IronsSpellbooksModule()
+            new IronsSpellbooksModule(),
+            new SimplySwordsModule(),
+            new SimplyMoreModule()
     );
 
     private CompatRegistry() {}

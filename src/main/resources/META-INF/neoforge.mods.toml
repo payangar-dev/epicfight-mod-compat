@@ -57,3 +57,17 @@ type = "optional"
 versionRange = "${irons_spellbooks_version_range}"
 ordering = "AFTER"
 side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "simplyswords"
+type = "optional"
+versionRange = "${simplyswords_version_range}"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "simplymore"
+type = "optional"
+versionRange = "${simplymore_version_range}"
+ordering = "AFTER"
+side = "BOTH"

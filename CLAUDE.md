@@ -65,13 +65,25 @@ Inutile pour le cas standard "même chose qu'un zombie vanilla mais avec une aut
 
 `CommonItemCapabilityProvider#addDefaultItems` applique cet ordre :
 1. **JSON explicite** (`capabilities/weapons/<item>.json`) — priorité max.
-2. **Regex de path** (`capabilities/weapons/item_keyword/<type>.json`). Les regexes EF par défaut sont `.*_sword`, `.*_dagger`, `.*_longsword`, `.*_greatsword`, `.*_spear`, `.*_tachi`, `.*_uchigatana`, `.*_axe`, `.*_bow`, `.*_crossbow`, `.*_pickaxe`, `.*_shovel`, `.*_hoe`, `.*_fist`.
+2. **Regex de path** (`capabilities/weapons/item_keyword/<type>.json`). Les regexes EF par défaut sont `.*_sword`, `.*_dagger`, `.*_longsword`, `.*_greatsword`, `.*_spear`, `.*_tachi`, `.*_uchigatana`, `.*_axe`, `.*_bow`, `.*_crossbow`, `.*_pickaxe`, `.*_shovel`, `.*_hoe`, `.*_fist`. Le matching est ancré (équivalent `String.matches()` Java) et s'applique à la **resource location complète** (`<namespace>:<path>`), ce qui permet de scoper des regexes à un mod précis (cf. section "Stratégie regex" ci-dessous).
 3. **Fallback par classe** (`registerWeaponTypesByClass`) :
    - `SwordItem` → `epicfight:bokken` (le sword preset générique)
    - `AxeItem` → `axe`, `PickaxeItem` → `pickaxe`, `ShovelItem` → `shovel`, `HoeItem` → `hoe`
    - `BowItem` → `bow`, `CrossbowItem` → `crossbow`, `ShieldItem` → `shield`, `ArmorItem` → `armor`, `MapItem` → `map`
 
 Conséquence importante : **un item qui n'hérite d'aucune de ces classes (ex : `CastingItem`) n'obtient aucune capability EF** et reste vanilla. Inversement, un `SwordItem` aura toujours au moins le preset BOKKEN — il n'y a pas de mécanisme pour opt-out d'une capability tout en restant un `SwordItem`.
+
+### Stratégie regex pour mods à grand catalogue
+
+Quand un mod cible expose des dizaines d'armes suivant un pattern régulier (`<material>_<type>` : Simply Swords, Simply More…), écrire un JSON par item ne passe pas à l'échelle. On exploite alors le merge additif d'`ItemKeywordReloadListener.apply()` : plusieurs datapacks contribuant au **même** path `data/epicfight/capabilities/weapons/item_keyword/<type>.json` voient leurs listes `regexes` fusionnées via `regexMap.computeIfAbsent(...).addAll(...)`.
+
+Conséquences pratiques :
+- Nos fichiers `item_keyword/<type>.json` vivent obligatoirement sous le namespace `epicfight:` (le path-as-RL doit matcher un weapon type existant via `WeaponTypeReloadListener.get(rl)`).
+- Les regexes EF par défaut ne sont **pas écrasées** ; les nôtres viennent en plus.
+- On scope chaque regex au namespace du mod cible (ex : `simplyswords:[^_]+_cutlass`) pour éviter les cross-mod accidents.
+- Le pattern `[^_]+_<type>` matche `<material>_<type>` exactement (un seul segment matériau sans underscore) ; il ne capture pas les uniques composites comme `magiscythe` (pas de séparateur) — ces uniques restent à mapper par JSON explicite.
+
+Exception au principe "un sous-package par mod cible" : ces fichiers `item_keyword` sont **cross-cutting** (regexes de plusieurs mods cibles concaténées par EF weapon type). On les héberge sous `data/epicfight/capabilities/weapons/item_keyword/` à la racine des resources, séparés des sous-arbres `data/<targetmodid>/` qui restent dédiés aux JSONs explicites du mod cible.
 
 ### API Java alternative (cas avancés)
 
@@ -89,9 +101,12 @@ io.fruggr.epicfightcompat
 │  └─ <targetmodid>
 │     └─ <TargetMod>Module                # Implémentation par mod cible
 └─ resources
-   └─ data/<targetmodid>/
-      ├─ epicfight_mobpatch/*.json         # patches d'entités
-      └─ capabilities/weapons/*.json       # presets d'armes
+   └─ data/
+      ├─ <targetmodid>/
+      │  ├─ epicfight_mobpatch/*.json                  # patches d'entités
+      │  └─ capabilities/weapons/*.json                # presets d'armes (JSON par item)
+      └─ epicfight/
+         └─ capabilities/weapons/item_keyword/*.json   # regexes cross-cutting
 ```
 
 ### Principes
