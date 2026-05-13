@@ -142,7 +142,7 @@ com.payangar.epicfightcompat
 
 ## Conventions
 
-- Code en anglais, documentation et commits en français.
+- Code et messages de commit en anglais, documentation en français.
 - Les noms de classes de module suivent le pattern `<DisplayName>Module` (`VariantsAndVenturesModule`, `AlexsMobsModule`...).
 - Les sous-packages utilisent le `modId` du mod cible en minuscules, **underscores supprimés** pour rester idiomatique Java (`variantsandventures`, `alexsmobs`, `ironsspellbooks` pour le modId `irons_spellbooks`...).
 - Aucun commentaire dans le code sauf si le "pourquoi" n'est pas évident (invariant subtil, workaround documenté).
