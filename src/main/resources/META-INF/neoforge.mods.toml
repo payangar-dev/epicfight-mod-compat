@@ -141,3 +141,10 @@ type = "optional"
 versionRange = "${hearthandharvest_version_range}"
 ordering = "AFTER"
 side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "mutantmonsters"
+type = "optional"
+versionRange = "${mutantmonsters_version_range}"
+ordering = "AFTER"
+side = "BOTH"

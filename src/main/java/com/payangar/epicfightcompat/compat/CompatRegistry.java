@@ -11,6 +11,7 @@ import com.payangar.epicfightcompat.compat.illagerinvasion.IllagerInvasionModule
 import com.payangar.epicfightcompat.compat.ironsspellbooks.IronsSpellbooksModule;
 import com.payangar.epicfightcompat.compat.ittakesapillage.ItTakesAPillageModule;
 import com.payangar.epicfightcompat.compat.mowziesmobs.MowziesMobsModule;
+import com.payangar.epicfightcompat.compat.mutantmonsters.MutantMonstersModule;
 import com.payangar.epicfightcompat.compat.quark.QuarkModule;
 import com.payangar.epicfightcompat.compat.rearm.ReArmModule;
 import com.payangar.epicfightcompat.compat.simplymore.SimplyMoreModule;
@@ -39,7 +40,8 @@ public final class CompatRegistry {
             new SupplementariesModule(),
             new ReArmModule(),
             new FarmersDelightModule(),
-            new HearthAndHarvestModule()
+            new HearthAndHarvestModule(),
+            new MutantMonstersModule()
     );
 
     private CompatRegistry() {}
