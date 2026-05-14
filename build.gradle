@@ -126,6 +126,17 @@ dependencies {
     compileOnly "curse.maven:zeta-${zeta_curse_project_id}:${zeta_curse_file_id}"
     localRuntime "curse.maven:quark-${quark_curse_project_id}:${quark_curse_file_id}"
     localRuntime "curse.maven:zeta-${zeta_curse_project_id}:${zeta_curse_file_id}"
+
+    // Supplementaries — optional compat target. Same gating as the others.
+    // Pulls Moonlight Lib too: Supplementaries' ModEntities/PlundererModel signatures
+    // expose Moonlight types (RegSupplier, ImprovedFallingBlockEntity), so the compile
+    // classpath needs both.
+    // CurseForge: https://www.curseforge.com/minecraft/mc-mods/supplementaries
+    //             https://www.curseforge.com/minecraft/mc-mods/moonlight  (slug "selene")
+    compileOnly "curse.maven:supplementaries-${supplementaries_curse_project_id}:${supplementaries_curse_file_id}"
+    compileOnly "curse.maven:selene-${moonlight_curse_project_id}:${moonlight_curse_file_id}"
+    localRuntime "curse.maven:supplementaries-${supplementaries_curse_project_id}:${supplementaries_curse_file_id}"
+    localRuntime "curse.maven:selene-${moonlight_curse_project_id}:${moonlight_curse_file_id}"
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -152,6 +163,7 @@ tasks.named('processResources', ProcessResources).configure {
             darkerdepths_version_range: darkerdepths_version_range,
             quark_version_range   : quark_version_range,
             block_factorys_bosses_version_range: block_factorys_bosses_version_range,
+            supplementaries_version_range: supplementaries_version_range,
     ]
     inputs.properties replaceProperties
 

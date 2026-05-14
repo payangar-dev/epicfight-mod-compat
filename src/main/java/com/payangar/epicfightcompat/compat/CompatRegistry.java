@@ -12,6 +12,7 @@ import com.payangar.epicfightcompat.compat.mowziesmobs.MowziesMobsModule;
 import com.payangar.epicfightcompat.compat.quark.QuarkModule;
 import com.payangar.epicfightcompat.compat.simplymore.SimplyMoreModule;
 import com.payangar.epicfightcompat.compat.simplyswords.SimplySwordsModule;
+import com.payangar.epicfightcompat.compat.supplementaries.SupplementariesModule;
 import com.payangar.epicfightcompat.compat.variantsandventures.VariantsAndVenturesModule;
 import net.neoforged.fml.ModList;
 
@@ -31,7 +32,8 @@ public final class CompatRegistry {
             new MowziesMobsModule(),
             new DarkerDepthsModule(),
             new QuarkModule(),
-            new BlockFactorysBossesModule()
+            new BlockFactorysBossesModule(),
+            new SupplementariesModule()
     );
 
     private CompatRegistry() {}
