@@ -164,6 +164,7 @@ tasks.named('processResources', ProcessResources).configure {
             quark_version_range   : quark_version_range,
             block_factorys_bosses_version_range: block_factorys_bosses_version_range,
             supplementaries_version_range: supplementaries_version_range,
+            rearm_version_range   : rearm_version_range,
     ]
     inputs.properties replaceProperties
 

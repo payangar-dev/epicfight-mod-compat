@@ -10,6 +10,7 @@ import com.payangar.epicfightcompat.compat.ironsspellbooks.IronsSpellbooksModule
 import com.payangar.epicfightcompat.compat.ittakesapillage.ItTakesAPillageModule;
 import com.payangar.epicfightcompat.compat.mowziesmobs.MowziesMobsModule;
 import com.payangar.epicfightcompat.compat.quark.QuarkModule;
+import com.payangar.epicfightcompat.compat.rearm.ReArmModule;
 import com.payangar.epicfightcompat.compat.simplymore.SimplyMoreModule;
 import com.payangar.epicfightcompat.compat.simplyswords.SimplySwordsModule;
 import com.payangar.epicfightcompat.compat.supplementaries.SupplementariesModule;
@@ -33,7 +34,8 @@ public final class CompatRegistry {
             new DarkerDepthsModule(),
             new QuarkModule(),
             new BlockFactorysBossesModule(),
-            new SupplementariesModule()
+            new SupplementariesModule(),
+            new ReArmModule()
     );
 
     private CompatRegistry() {}
