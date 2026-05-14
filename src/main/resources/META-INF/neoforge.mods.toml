@@ -134,3 +134,10 @@ type = "optional"
 versionRange = "${farmersdelight_version_range}"
 ordering = "AFTER"
 side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "hearthandharvest"
+type = "optional"
+versionRange = "${hearthandharvest_version_range}"
+ordering = "AFTER"
+side = "BOTH"

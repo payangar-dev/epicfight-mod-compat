@@ -1,5 +1,6 @@
 {
 	"regexes": [
-		"simplymore:[^_]+_pernach"
+		"simplymore:[^_]+_pernach",
+		"hearthandharvest:[^_]+_cleaver"
 	]
 }

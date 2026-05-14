@@ -166,6 +166,7 @@ tasks.named('processResources', ProcessResources).configure {
             supplementaries_version_range: supplementaries_version_range,
             rearm_version_range   : rearm_version_range,
             farmersdelight_version_range: farmersdelight_version_range,
+            hearthandharvest_version_range: hearthandharvest_version_range,
     ]
     inputs.properties replaceProperties
 
