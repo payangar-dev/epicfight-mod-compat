@@ -1,6 +1,7 @@
 package com.payangar.epicfightcompat.compat;
 
 import com.payangar.epicfightcompat.EpicFightCompat;
+import com.payangar.epicfightcompat.compat.blockfactorysbosses.BlockFactorysBossesModule;
 import com.payangar.epicfightcompat.compat.darkerdepths.DarkerDepthsModule;
 import com.payangar.epicfightcompat.compat.eternalnether.EternalNetherModule;
 import com.payangar.epicfightcompat.compat.guardvillagers.GuardVillagersModule;
@@ -29,7 +30,8 @@ public final class CompatRegistry {
             new SimplyMoreModule(),
             new MowziesMobsModule(),
             new DarkerDepthsModule(),
-            new QuarkModule()
+            new QuarkModule(),
+            new BlockFactorysBossesModule()
     );
 
     private CompatRegistry() {}

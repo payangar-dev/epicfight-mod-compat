@@ -106,3 +106,10 @@ type = "optional"
 versionRange = "${quark_version_range}"
 ordering = "AFTER"
 side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "block_factorys_bosses"
+type = "optional"
+versionRange = "${block_factorys_bosses_version_range}"
+ordering = "AFTER"
+side = "BOTH"
