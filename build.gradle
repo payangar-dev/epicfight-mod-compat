@@ -116,6 +116,16 @@ dependencies {
     // CurseForge: https://www.curseforge.com/minecraft/mc-mods/it-takes-a-pillage-continuation
     compileOnly "curse.maven:it-takes-a-pillage-continuation-${ittakesapillage_curse_project_id}:${ittakesapillage_curse_file_id}"
     localRuntime "curse.maven:it-takes-a-pillage-continuation-${ittakesapillage_curse_project_id}:${ittakesapillage_curse_file_id}"
+
+    // Quark — optional compat target. Same gating as the others.
+    // Pulls Zeta too, since Quark code we import (Forgotten entity, ForgottenModule,
+    // ForgottenClothingLayer, etc.) references Zeta types transitively.
+    // CurseForge: https://www.curseforge.com/minecraft/mc-mods/quark
+    //             https://www.curseforge.com/minecraft/mc-mods/zeta
+    compileOnly "curse.maven:quark-${quark_curse_project_id}:${quark_curse_file_id}"
+    compileOnly "curse.maven:zeta-${zeta_curse_project_id}:${zeta_curse_file_id}"
+    localRuntime "curse.maven:quark-${quark_curse_project_id}:${quark_curse_file_id}"
+    localRuntime "curse.maven:zeta-${zeta_curse_project_id}:${zeta_curse_file_id}"
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -140,6 +150,7 @@ tasks.named('processResources', ProcessResources).configure {
             simplymore_version_range: simplymore_version_range,
             mowziesmobs_version_range: mowziesmobs_version_range,
             darkerdepths_version_range: darkerdepths_version_range,
+            quark_version_range   : quark_version_range,
     ]
     inputs.properties replaceProperties
 

@@ -99,3 +99,10 @@ type = "optional"
 versionRange = "${darkerdepths_version_range}"
 ordering = "AFTER"
 side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "quark"
+type = "optional"
+versionRange = "${quark_version_range}"
+ordering = "AFTER"
+side = "BOTH"
