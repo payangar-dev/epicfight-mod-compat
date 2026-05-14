@@ -59,6 +59,13 @@ ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
+modId = "takesapillage"
+type = "optional"
+versionRange = "${ittakesapillage_version_range}"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
 modId = "irons_spellbooks"
 type = "optional"
 versionRange = "${irons_spellbooks_version_range}"

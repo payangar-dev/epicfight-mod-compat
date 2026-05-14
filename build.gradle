@@ -111,6 +111,11 @@ dependencies {
     // CurseForge: https://www.curseforge.com/minecraft/mc-mods/illager-invasion
     compileOnly "curse.maven:illager-invasion-${illagerinvasion_curse_project_id}:${illagerinvasion_curse_file_id}"
     localRuntime "curse.maven:illager-invasion-${illagerinvasion_curse_project_id}:${illagerinvasion_curse_file_id}"
+
+    // It Takes a Pillage (Continuation) — optional compat target. Same gating as the others.
+    // CurseForge: https://www.curseforge.com/minecraft/mc-mods/it-takes-a-pillage-continuation
+    compileOnly "curse.maven:it-takes-a-pillage-continuation-${ittakesapillage_curse_project_id}:${ittakesapillage_curse_file_id}"
+    localRuntime "curse.maven:it-takes-a-pillage-continuation-${ittakesapillage_curse_project_id}:${ittakesapillage_curse_file_id}"
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -129,6 +134,7 @@ tasks.named('processResources', ProcessResources).configure {
             variantsandventures_version_range: variantsandventures_version_range,
             eternalnether_version_range: eternalnether_version_range,
             illagerinvasion_version_range: illagerinvasion_version_range,
+            ittakesapillage_version_range: ittakesapillage_version_range,
             irons_spellbooks_version_range: irons_spellbooks_version_range,
             simplyswords_version_range: simplyswords_version_range,
             simplymore_version_range: simplymore_version_range,
