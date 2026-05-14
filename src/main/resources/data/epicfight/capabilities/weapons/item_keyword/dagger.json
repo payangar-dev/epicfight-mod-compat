@@ -2,6 +2,7 @@
 	"regexes": [
 		"simplyswords:[^_]+_sai",
 		"simplyswords:[^_]+_cutlass",
-		"simplymore:[^_]+_deer_horns"
+		"simplymore:[^_]+_deer_horns",
+		"farmersdelight:[^_]+_knife"
 	]
 }

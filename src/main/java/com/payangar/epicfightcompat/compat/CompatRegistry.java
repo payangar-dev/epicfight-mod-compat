@@ -4,6 +4,7 @@ import com.payangar.epicfightcompat.EpicFightCompat;
 import com.payangar.epicfightcompat.compat.blockfactorysbosses.BlockFactorysBossesModule;
 import com.payangar.epicfightcompat.compat.darkerdepths.DarkerDepthsModule;
 import com.payangar.epicfightcompat.compat.eternalnether.EternalNetherModule;
+import com.payangar.epicfightcompat.compat.farmersdelight.FarmersDelightModule;
 import com.payangar.epicfightcompat.compat.guardvillagers.GuardVillagersModule;
 import com.payangar.epicfightcompat.compat.illagerinvasion.IllagerInvasionModule;
 import com.payangar.epicfightcompat.compat.ironsspellbooks.IronsSpellbooksModule;
@@ -35,7 +36,8 @@ public final class CompatRegistry {
             new QuarkModule(),
             new BlockFactorysBossesModule(),
             new SupplementariesModule(),
-            new ReArmModule()
+            new ReArmModule(),
+            new FarmersDelightModule()
     );
 
     private CompatRegistry() {}

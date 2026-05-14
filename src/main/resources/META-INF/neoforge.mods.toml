@@ -127,3 +127,10 @@ type = "optional"
 versionRange = "${rearm_version_range}"
 ordering = "AFTER"
 side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "farmersdelight"
+type = "optional"
+versionRange = "${farmersdelight_version_range}"
+ordering = "AFTER"
+side = "BOTH"
