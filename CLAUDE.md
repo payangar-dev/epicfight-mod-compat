@@ -16,7 +16,7 @@ Pour chaque mod cible, deux scopes possibles :
 
 ## Comment Epic Fight expose la compat (faits vérifiés)
 
-Source : `~/Minecraft/mods/.sources/epic-fight/` branche `1.21.1` (libs.versions.toml = `21.17.1` au moment de la dernière analyse, le runtime cible la release Modrinth `21.17.2` qui inclut quelques patchs post-source).
+Source : `~/Minecraft/mods/.sources/epic-fight/` branche `1.21.1` (libs.versions.toml = `21.17.3` au moment de la dernière analyse, le runtime cible la release Modrinth `21.17.3.1` qui inclut un patch de build post-source).
 
 ### Système data-driven
 
