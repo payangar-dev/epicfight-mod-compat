@@ -106,7 +106,7 @@ jobs:
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
           files: artifacts/epicfightcompat-${{ needs.build.outputs.version }}-mc1.20.1-forge.jar
           name: Epic Fight Compat ${{ needs.build.outputs.version }} (Forge)
-          version: ${{ needs.build.outputs.version }}+forge
+          version: ${{ needs.build.outputs.version }}
           version-type: release
           loaders: forge
           game-versions: 1.20.1
@@ -133,7 +133,7 @@ jobs:
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
           files: artifacts/epicfightcompat-${{ needs.build.outputs.version }}-mc1.20.1-forge.jar
           name: Epic Fight Compat ${{ needs.build.outputs.version }} (Forge)
-          version: ${{ needs.build.outputs.version }}+forge
+          version: ${{ needs.build.outputs.version }}
           version-type: release
           loaders: forge
           game-versions: 1.20.1
