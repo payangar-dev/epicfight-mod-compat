@@ -2,17 +2,18 @@ package com.payangar.epicfightcompat.compat.guardvillagers;
 
 import com.payangar.epicfightcompat.EpicFightCompat;
 import com.payangar.epicfightcompat.compat.CompatModule;
+import com.payangar.epicfightcompat.compat.EpicFightPatchHelper;
 import com.payangar.epicfightcompat.compat.EpicFightAttributeHelper;
 import com.payangar.epicfightcompat.compat.guardvillagers.client.PGuardRenderer;
 import com.payangar.epicfightcompat.compat.guardvillagers.patch.GuardPatch;
 import net.minecraft.world.entity.EntityType;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.event.entity.EntityAttributeModificationEvent;
 import tallestegg.guardvillagers.GuardEntityType;
-import tallestegg.guardvillagers.common.entities.Guard;
-import yesman.epicfight.api.client.event.types.registry.RegisterPatchedRenderersEvent;
-import yesman.epicfight.api.event.types.registry.EntityPatchRegistryEvent;
+import tallestegg.guardvillagers.entities.Guard;
+import yesman.epicfight.api.client.forgeevent.PatchedRenderersEvent;
+import yesman.epicfight.api.forgeevent.EntityPatchRegistryEvent;
 import yesman.epicfight.gameasset.Armatures;
 
 public final class GuardVillagersModule implements CompatModule {
@@ -38,7 +39,7 @@ public final class GuardVillagersModule implements CompatModule {
         if (type == null) {
             return;
         }
-        event.registerEntityPatch(type, GuardPatch::new);
+        EpicFightPatchHelper.registerEntityPatch(event, type, GuardPatch::new);
     }
 
     @Override
@@ -52,7 +53,7 @@ public final class GuardVillagersModule implements CompatModule {
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public void registerPatchedRenderers(RegisterPatchedRenderersEvent.AddEntity event) {
+    public void registerPatchedRenderers(PatchedRenderersEvent.Add event) {
         EntityType<Guard> type = guardType();
         if (type == null) {
             return;

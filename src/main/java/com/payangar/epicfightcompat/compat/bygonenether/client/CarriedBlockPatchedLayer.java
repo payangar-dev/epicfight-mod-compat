@@ -1,9 +1,9 @@
-package com.payangar.epicfightcompat.compat.eternalnether.client;
+package com.payangar.epicfightcompat.compat.bygonenether.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import fuzs.eternalnether.client.renderer.entity.layers.ModCarriedBlockLayer;
-import fuzs.eternalnether.world.entity.monster.WarpedEnderMan;
+import com.izofar.bygonenether.client.renderer.layers.ModCarriedBlockLayer;
+import com.izofar.bygonenether.entity.WarpedEnderMan;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EndermanModel;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -16,7 +16,7 @@ import yesman.epicfight.client.renderer.patched.layer.PatchedLayer;
 import yesman.epicfight.world.capabilities.entitypatch.mob.EndermanPatch;
 
 /**
- * Mirror of Eternal Nether's {@link ModCarriedBlockLayer} for the EF render
+ * Mirror of Bygone Nether's {@link ModCarriedBlockLayer} for the EF render
  * pipeline. The transform math is copied verbatim from the mod's layer; it is
  * applied in entity-local space (no armature joint chained in), which matches
  * vanilla behaviour where the carried block sits at the enderman's chest

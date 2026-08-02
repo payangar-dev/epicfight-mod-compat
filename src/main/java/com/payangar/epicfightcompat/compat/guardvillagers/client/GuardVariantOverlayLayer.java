@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import tallestegg.guardvillagers.GuardVillagers;
-import tallestegg.guardvillagers.common.entities.Guard;
+import tallestegg.guardvillagers.entities.Guard;
 import tallestegg.guardvillagers.configuration.GuardConfig;
 import yesman.epicfight.api.asset.AssetAccessor;
 import yesman.epicfight.api.client.model.SkinnedMesh;
@@ -55,7 +55,7 @@ public class GuardVariantOverlayLayer extends PatchedLayer<Guard, GuardPatch, Hu
     private static ResourceLocation resolveVariantTexture(Guard guard) {
         String suffix = GuardConfig.CLIENT.GuardSteve.get() ? "_steve" : "";
         ResourceLocation requested = ResourceLocation.fromNamespaceAndPath(GuardVillagers.MODID,
-                "textures/entity/guard/guard_variants/guard" + suffix + "_" + guard.getVariant() + ".png");
+                "textures/entity/guard/guard_variants/guard" + suffix + "_" + guard.getGuardVariant() + ".png");
 
         if (Minecraft.getInstance().getTextureManager().getTexture(requested) == MissingTextureAtlasSprite.getTexture()) {
             return ResourceLocation.fromNamespaceAndPath(GuardVillagers.MODID,

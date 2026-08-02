@@ -1,14 +1,14 @@
 package com.payangar.epicfightcompat.compat.guardvillagers.patch;
 
 import net.minecraft.world.item.ProjectileWeaponItem;
-import tallestegg.guardvillagers.common.entities.Guard;
+import tallestegg.guardvillagers.entities.Guard;
 import yesman.epicfight.api.animation.Animator;
 import yesman.epicfight.world.capabilities.entitypatch.Factions;
 import yesman.epicfight.world.capabilities.entitypatch.HumanoidMobPatch;
 
 public class GuardPatch extends HumanoidMobPatch<Guard> {
-    public GuardPatch(Guard original) {
-        super(original, Factions.VILLAGER);
+    public GuardPatch() {
+        super(Factions.VILLAGER);
     }
 
     @Override

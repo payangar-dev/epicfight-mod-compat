@@ -1,8 +1,8 @@
 package com.payangar.epicfightcompat.compat.ittakesapillage.client;
 
-import com.izofar.takesapillage.common.client.render.entity.model.SkirmisherModel;
-import com.izofar.takesapillage.common.entity.Skirmisher;
-import com.izofar.takesapillage.common.init.ItTakesPillageEntityModelLayers;
+import com.izofar.takesapillage.client.model.SkirmisherModel;
+import com.izofar.takesapillage.entity.Skirmisher;
+
 import com.payangar.epicfightcompat.compat.client.BakedMeshAccessor;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
@@ -42,7 +42,7 @@ public class PSkirmisherRenderer extends PatchedLivingEntityRenderer<Skirmisher,
     public PSkirmisherRenderer(EntityRendererProvider.Context context, EntityType<?> entityType) {
         super(context, entityType);
 
-        BakedSkirmisherModel model = new BakedSkirmisherModel(context.bakeLayer(ItTakesPillageEntityModelLayers.SKIRMISHER));
+        BakedSkirmisherModel model = new BakedSkirmisherModel(SkirmisherModel.createBodyLayer().bakeRoot());
         SkinnedMesh baked = HumanoidModelBaker.VANILLA_TRANSFORMER.transformArmorModel(model);
         this.mesh = new BakedMeshAccessor(
                 ResourceLocation.fromNamespaceAndPath("epicfightcompat", "entity/skirmisher"),

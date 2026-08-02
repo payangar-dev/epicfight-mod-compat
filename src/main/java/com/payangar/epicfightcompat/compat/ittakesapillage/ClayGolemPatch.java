@@ -1,6 +1,6 @@
 package com.payangar.epicfightcompat.compat.ittakesapillage;
 
-import com.izofar.takesapillage.common.entity.ClayGolem;
+import com.izofar.takesapillage.entity.ClayGolem;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -12,7 +12,7 @@ import yesman.epicfight.api.animation.LivingMotions;
 import yesman.epicfight.api.animation.types.StaticAnimation;
 import yesman.epicfight.gameasset.Animations;
 import yesman.epicfight.gameasset.MobCombatBehaviors;
-import yesman.epicfight.registry.entries.EpicFightSounds;
+import yesman.epicfight.gameasset.EpicFightSounds;
 import yesman.epicfight.world.capabilities.entitypatch.Factions;
 import yesman.epicfight.world.capabilities.entitypatch.MobPatch;
 import yesman.epicfight.world.capabilities.entitypatch.mob.IronGolemPatch;
@@ -41,8 +41,8 @@ import java.util.Set;
  * IronGolemPatch-specific methods so the runtime cast is safe.
  */
 public class ClayGolemPatch extends MobPatch<ClayGolem> {
-    public ClayGolemPatch(ClayGolem original) {
-        super(original, Factions.VILLAGER);
+    public ClayGolemPatch() {
+        super(Factions.VILLAGER);
     }
 
     @Override

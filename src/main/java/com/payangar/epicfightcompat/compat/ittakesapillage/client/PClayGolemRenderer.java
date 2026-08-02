@@ -1,10 +1,10 @@
 package com.payangar.epicfightcompat.compat.ittakesapillage.client;
 
-import com.izofar.takesapillage.common.client.render.entity.model.ClayGolemModel;
-import com.izofar.takesapillage.common.client.render.entity.renderer.ClayGolemRenderer;
-import com.izofar.takesapillage.common.client.render.entity.renderer.layer.ClayGolemCrackinessLayer;
-import com.izofar.takesapillage.common.client.render.entity.renderer.layer.ClayGolemFlowerLayer;
-import com.izofar.takesapillage.common.entity.ClayGolem;
+import com.izofar.takesapillage.client.model.ClayGolemModel;
+import com.izofar.takesapillage.client.renderer.ClayGolemRenderer;
+import com.izofar.takesapillage.client.renderer.layer.ClayGolemCrackinessLayer;
+import com.izofar.takesapillage.client.renderer.layer.ClayGolemFlowerLayer;
+import com.izofar.takesapillage.entity.ClayGolem;
 import com.payangar.epicfightcompat.compat.client.LazyMeshAccessor;
 import com.payangar.epicfightcompat.compat.ittakesapillage.ClayGolemPatch;
 import net.minecraft.client.model.geom.EntityModelSet;

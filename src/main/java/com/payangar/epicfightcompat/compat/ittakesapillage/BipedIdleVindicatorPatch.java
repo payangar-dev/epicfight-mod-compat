@@ -18,9 +18,7 @@ import yesman.epicfight.world.capabilities.entitypatch.mob.VindicatorPatch;
  * (axe + shield wielder; the shield clips into the chest in the crossed pose).
  */
 public class BipedIdleVindicatorPatch<T extends PathfinderMob> extends VindicatorPatch<T> {
-    public BipedIdleVindicatorPatch(T original) {
-        super(original);
-    }
+    public BipedIdleVindicatorPatch() {}
 
     @Override
     public void initAnimator(Animator animator) {

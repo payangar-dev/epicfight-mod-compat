@@ -1,7 +1,7 @@
 package com.payangar.epicfightcompat.compat.ittakesapillage.client;
 
-import com.izofar.takesapillage.common.entity.Legioner;
-import com.izofar.takesapillage.common.init.ItTakesPillageEntityModelLayers;
+import com.izofar.takesapillage.entity.Legioner;
+import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -18,13 +18,13 @@ import yesman.epicfight.world.capabilities.entitypatch.MobPatch;
  * <p>We ride EF's stock {@code Meshes.ILLAGER} and inherit
  * {@link PIllagerRenderer}'s default {@code PatchedItemInHandLayer} so the axe
  * and shield both render in the patched hands. EF's mesh ships no hat cube,
- * so we re-attach the Legioner helmet via {@link IllagerHatLayer} bound to the
- * mod's own model layer (which uses the standard {@code IllagerModel.createBodyLayer}
- * cube, drawn with the Legioner texture so the UV region at {@code texOffs(32, 0)}
- * resolves to the correct pixels).
+ * so we re-attach the Legioner helmet via {@link IllagerHatLayer} bound to
+ * {@code ModelLayers.PILLAGER} -- the very layer the mod renderer bakes its
+ * {@code LegionerModel} from -- drawn with the Legioner texture so the UV
+ * region at {@code texOffs(32, 0)} resolves to the correct pixels.
  *
  * <p>Bound to a {@code VindicatorPatch}-based combat rig -- legioner's
- * {@link com.izofar.takesapillage.common.entity.ai.ShieldGoal} extends
+ * {@link com.izofar.takesapillage.entity.ai.ShieldGoal} extends
  * {@link net.minecraft.world.entity.ai.goal.Goal} directly and survives EF's
  * goal stripping, so the entity still raises its shield when a target draws
  * a bow even though the model-side shield-arm pose is bypassed by EF's rig.
@@ -36,6 +36,6 @@ public class PLegionerRenderer extends PIllagerRenderer<Legioner, MobPatch<Legio
     public PLegionerRenderer(EntityRendererProvider.Context context, EntityType<?> entityType) {
         super(context, entityType);
         this.addCustomLayer(new IllagerHatLayer<>(context.getModelSet(),
-                ItTakesPillageEntityModelLayers.LEGIONER, legioner -> LEGIONER_TEXTURE));
+                ModelLayers.PILLAGER, legioner -> LEGIONER_TEXTURE));
     }
 }

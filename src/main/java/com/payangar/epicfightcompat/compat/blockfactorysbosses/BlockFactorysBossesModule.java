@@ -20,7 +20,7 @@ import com.payangar.epicfightcompat.compat.CompatModule;
  *       (medieval-knight kit fits the longsword moveset better than the generic sword one).</li>
  *   <li>{@code large_sword} (AnimatedSwordItem -> SwordItem) -> {@code epicfight:greatsword}.</li>
  *   <li>{@code pirate_saber} (SwordItem) -> {@code epicfight:sword}
- *       (no dedicated saber preset; mirrors {@code eternalnether/cutlass}).</li>
+ *       (no dedicated saber preset; mirrors {@code block_factorys_bosses} siblings).</li>
  *   <li>{@code kraken_trident} (TridentItem) -> {@code epicfight:trident}.</li>
  *   <li>{@code dragon_guard_shield}, {@code enhanced_shield} (both extend
  *       {@code ShieldItem}) -> {@code epicfight:shield} (explicit JSON;

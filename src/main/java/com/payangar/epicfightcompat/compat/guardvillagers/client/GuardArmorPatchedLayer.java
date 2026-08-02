@@ -14,18 +14,16 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.DyeableLeatherItem;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.ClientHooks;
-import org.joml.Vector4f;
-import tallestegg.guardvillagers.GuardVillagers;
+import tallestegg.guardvillagers.client.GuardClientEvents;
 import tallestegg.guardvillagers.client.models.GuardArmorModel;
-import tallestegg.guardvillagers.common.entities.Guard;
+import tallestegg.guardvillagers.entities.Guard;
 import yesman.epicfight.api.client.model.SkinnedMesh;
 import yesman.epicfight.api.client.model.transformer.HumanoidModelBaker;
-import yesman.epicfight.api.utils.ColorUtil;
 import yesman.epicfight.api.utils.math.OpenMatrix4f;
 import yesman.epicfight.client.renderer.patched.layer.PatchedLayer;
+import yesman.epicfight.client.renderer.patched.layer.WearableItemLayer;
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -40,15 +38,14 @@ import java.util.Map;
  * mesh per ArmorItem because Guard Villagers feeds every armor item through
  * the same GuardArmorModel template; the texture / tint changes per item.
  *
- * <p>Limitation: armor models supplied through {@link ClientHooks#getArmorModel}
- * (e.g. mod-overridden HumanoidModels) are ignored; the bake uses the static
- * GuardArmorModel.
+ * <p>Limitation: armor models supplied through
+ * {@code ForgeHooksClient.getArmorModel} (e.g. mod-overridden HumanoidModels)
+ * are ignored; the bake uses the static GuardArmorModel.
  */
 public class GuardArmorPatchedLayer extends PatchedLayer<Guard, GuardPatch, HumanoidModel<Guard>, HumanoidArmorLayer<Guard, HumanoidModel<Guard>, HumanoidModel<Guard>>> {
-    private static final ModelLayerLocation GUARD_ARMOR_OUTER =
-            new ModelLayerLocation(ResourceLocation.withDefaultNamespace("modded/" + GuardVillagers.MODID + "/guard"), "armor_outer");
-    private static final ModelLayerLocation GUARD_ARMOR_INNER =
-            new ModelLayerLocation(ResourceLocation.withDefaultNamespace("modded/" + GuardVillagers.MODID + "/guard"), "armor_inner");
+    // Guard Villagers exposes its own ModelLayerLocations on 1.20.1.
+    private static final ModelLayerLocation GUARD_ARMOR_OUTER = GuardClientEvents.GUARD_ARMOR_OUTER;
+    private static final ModelLayerLocation GUARD_ARMOR_INNER = GuardClientEvents.GUARD_ARMOR_INNER;
 
     private final Map<EquipmentSlot, SkinnedMesh> armorMeshes = new EnumMap<>(EquipmentSlot.class);
 
@@ -99,7 +96,7 @@ public class GuardArmorPatchedLayer extends PatchedLayer<Guard, GuardPatch, Huma
                                 PoseStack poseStack, MultiBufferSource buffer, int packedLight, OpenMatrix4f[] poses,
                                 float bob, float yRot, float xRot, float partialTicks) {
         for (EquipmentSlot slot : EquipmentSlot.values()) {
-            if (slot.getType() != EquipmentSlot.Type.HUMANOID_ARMOR) {
+            if (slot.getType() != EquipmentSlot.Type.ARMOR) {
                 continue;
             }
 
@@ -117,22 +114,22 @@ public class GuardArmorPatchedLayer extends PatchedLayer<Guard, GuardPatch, Huma
             }
             armorMesh.initialize();
 
-            ArmorMaterial material = armorItem.getMaterial().value();
-            var extensions = net.neoforged.neoforge.client.extensions.common.IClientItemExtensions.of(stack);
-            int fallbackColor = extensions.getDefaultDyeColor(stack);
-            boolean innerModel = slot == EquipmentSlot.LEGS;
+            // 1.20.1 armor has no layer list and no per-layer tint hook: a piece is
+            // one texture, plus an "overlay" pass for dyeables (undyed base + dyed
+            // overlay). Mirrors EF's own WearableItemLayer on this version.
+            if (armorItem instanceof DyeableLeatherItem dyeableItem) {
+                int packedColor = dyeableItem.getColor(stack);
+                float r = (float) (packedColor >> 16 & 255) / 255.0F;
+                float g = (float) (packedColor >> 8 & 255) / 255.0F;
+                float b = (float) (packedColor & 255) / 255.0F;
 
-            for (int layerIdx = 0; layerIdx < material.layers().size(); layerIdx++) {
-                ArmorMaterial.Layer materialLayer = material.layers().get(layerIdx);
-                int packedColor = extensions.getArmorLayerTintColor(stack, guard, materialLayer, layerIdx, fallbackColor);
-                if (packedColor == 0) {
-                    continue;
-                }
-                Vector4f color = ColorUtil.unpackToARGBF(packedColor);
-                ResourceLocation texture = ClientHooks.getArmorTexture(guard, stack, materialLayer, innerModel, slot);
-                RenderType renderType = RenderType.armorCutoutNoCull(texture);
-                armorMesh.draw(poseStack, buffer, renderType, packedLight, color.x, color.y, color.z, 1.0F,
-                        OverlayTexture.NO_OVERLAY, entitypatch.getArmature(), poses);
+                drawArmor(poseStack, buffer, packedLight, armorMesh, entitypatch, poses, r, g, b,
+                        WearableItemLayer.getArmorResource(guard, stack, slot, null));
+                drawArmor(poseStack, buffer, packedLight, armorMesh, entitypatch, poses, 1.0F, 1.0F, 1.0F,
+                        WearableItemLayer.getArmorResource(guard, stack, slot, "overlay"));
+            } else {
+                drawArmor(poseStack, buffer, packedLight, armorMesh, entitypatch, poses, 1.0F, 1.0F, 1.0F,
+                        WearableItemLayer.getArmorResource(guard, stack, slot, null));
             }
 
             if (stack.hasFoil()) {
@@ -140,5 +137,12 @@ public class GuardArmorPatchedLayer extends PatchedLayer<Guard, GuardPatch, Huma
                         OverlayTexture.NO_OVERLAY, entitypatch.getArmature(), poses);
             }
         }
+    }
+
+    private static void drawArmor(PoseStack poseStack, MultiBufferSource buffer, int packedLight,
+                                   SkinnedMesh armorMesh, GuardPatch entitypatch, OpenMatrix4f[] poses,
+                                   float r, float g, float b, ResourceLocation texture) {
+        armorMesh.draw(poseStack, buffer, RenderType.armorCutoutNoCull(texture), packedLight, r, g, b, 1.0F,
+                OverlayTexture.NO_OVERLAY, entitypatch.getArmature(), poses);
     }
 }

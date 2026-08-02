@@ -10,141 +10,127 @@ authors = "${authors}"
 description = '''${description}'''
 
 [[dependencies."${mod_id}"]]
-modId = "neoforge"
-type = "required"
-versionRange = "${neoforge_version_range}"
+modId = "forge"
+mandatory = true
+versionRange = "${forge_version_range}"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
 modId = "minecraft"
-type = "required"
+mandatory = true
 versionRange = "${minecraft_version_range}"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
 modId = "epicfight"
-type = "required"
+mandatory = true
 versionRange = "${epicfight_version_range}"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
 modId = "variantsandventures"
-type = "optional"
+mandatory = false
 versionRange = "${variantsandventures_version_range}"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
 modId = "guardvillagers"
-type = "optional"
+mandatory = false
 versionRange = "${guardvillagers_version_range}"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
-modId = "eternalnether"
-type = "optional"
-versionRange = "${eternalnether_version_range}"
+modId = "bygonenether"
+mandatory = false
+versionRange = "${bygonenether_version_range}"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
 modId = "illagerinvasion"
-type = "optional"
+mandatory = false
 versionRange = "${illagerinvasion_version_range}"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
 modId = "takesapillage"
-type = "optional"
+mandatory = false
 versionRange = "${ittakesapillage_version_range}"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
 modId = "irons_spellbooks"
-type = "optional"
+mandatory = false
 versionRange = "${irons_spellbooks_version_range}"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
 modId = "simplyswords"
-type = "optional"
+mandatory = false
 versionRange = "${simplyswords_version_range}"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
 modId = "simplymore"
-type = "optional"
+mandatory = false
 versionRange = "${simplymore_version_range}"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
 modId = "mowziesmobs"
-type = "optional"
+mandatory = false
 versionRange = "${mowziesmobs_version_range}"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
 modId = "darkerdepths"
-type = "optional"
+mandatory = false
 versionRange = "${darkerdepths_version_range}"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
 modId = "quark"
-type = "optional"
+mandatory = false
 versionRange = "${quark_version_range}"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
 modId = "block_factorys_bosses"
-type = "optional"
+mandatory = false
 versionRange = "${block_factorys_bosses_version_range}"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
-modId = "supplementaries"
-type = "optional"
-versionRange = "${supplementaries_version_range}"
-ordering = "AFTER"
-side = "BOTH"
-
-[[dependencies."${mod_id}"]]
-modId = "rearm"
-type = "optional"
-versionRange = "${rearm_version_range}"
-ordering = "AFTER"
-side = "BOTH"
-
-[[dependencies."${mod_id}"]]
 modId = "farmersdelight"
-type = "optional"
+mandatory = false
 versionRange = "${farmersdelight_version_range}"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
 modId = "hearthandharvest"
-type = "optional"
+mandatory = false
 versionRange = "${hearthandharvest_version_range}"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
 modId = "mutantmonsters"
-type = "optional"
+mandatory = false
 versionRange = "${mutantmonsters_version_range}"
 ordering = "AFTER"
 side = "BOTH"

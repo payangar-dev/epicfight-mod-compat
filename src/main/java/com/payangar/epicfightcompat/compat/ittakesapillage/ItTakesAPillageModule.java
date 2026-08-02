@@ -1,10 +1,11 @@
 package com.payangar.epicfightcompat.compat.ittakesapillage;
 
-import com.izofar.takesapillage.common.entity.Archer;
-import com.izofar.takesapillage.common.entity.ClayGolem;
-import com.izofar.takesapillage.common.entity.Legioner;
-import com.izofar.takesapillage.common.entity.Skirmisher;
+import com.izofar.takesapillage.entity.Archer;
+import com.izofar.takesapillage.entity.ClayGolem;
+import com.izofar.takesapillage.entity.Legioner;
+import com.izofar.takesapillage.entity.Skirmisher;
 import com.payangar.epicfightcompat.compat.CompatModule;
+import com.payangar.epicfightcompat.compat.EpicFightPatchHelper;
 import com.payangar.epicfightcompat.compat.EpicFightAttributeHelper;
 import com.payangar.epicfightcompat.compat.ittakesapillage.client.PArcherRenderer;
 import com.payangar.epicfightcompat.compat.ittakesapillage.client.PClayGolemRenderer;
@@ -14,11 +15,11 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
-import yesman.epicfight.api.client.event.types.registry.RegisterPatchedRenderersEvent;
-import yesman.epicfight.api.event.types.registry.EntityPatchRegistryEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.event.entity.EntityAttributeModificationEvent;
+import yesman.epicfight.api.client.forgeevent.PatchedRenderersEvent;
+import yesman.epicfight.api.forgeevent.EntityPatchRegistryEvent;
 import yesman.epicfight.gameasset.Armatures;
 
 /**
@@ -27,7 +28,7 @@ import yesman.epicfight.gameasset.Armatures;
  * overwrites the patched renderers we register here, swapping the mod's
  * textures/silhouettes for vanilla vindicator/iron-golem visuals. Same
  * rationale as {@code IllagerInvasionModule} / {@code VariantsAndVenturesModule}
- * / {@code EternalNetherModule}.
+ * / {@code BygoneNetherModule}.
  *
  * <p>Entity types are pulled from {@link BuiltInRegistries#ENTITY_TYPE} by
  * resource location rather than referencing {@code ItTakesPillageEntityTypes}
@@ -81,10 +82,10 @@ public final class ItTakesAPillageModule implements CompatModule {
 
     @Override
     public void registerEntityPatches(EntityPatchRegistryEvent event) {
-        event.registerEntityPatch(archer(), BipedIdleVindicatorPatch::new);
-        event.registerEntityPatch(skirmisher(), BipedIdleVindicatorPatch::new);
-        event.registerEntityPatch(legioner(), BipedIdleVindicatorPatch::new);
-        event.registerEntityPatch(clayGolem(), ClayGolemPatch::new);
+        EpicFightPatchHelper.registerEntityPatch(event, archer(), BipedIdleVindicatorPatch::new);
+        EpicFightPatchHelper.registerEntityPatch(event, skirmisher(), BipedIdleVindicatorPatch::new);
+        EpicFightPatchHelper.registerEntityPatch(event, legioner(), BipedIdleVindicatorPatch::new);
+        EpicFightPatchHelper.registerEntityPatch(event, clayGolem(), ClayGolemPatch::new);
     }
 
     @Override
@@ -97,7 +98,7 @@ public final class ItTakesAPillageModule implements CompatModule {
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public void registerPatchedRenderers(RegisterPatchedRenderersEvent.AddEntity event) {
+    public void registerPatchedRenderers(PatchedRenderersEvent.Add event) {
         event.addPatchedEntityRenderer(archer(), entityType -> new PArcherRenderer(event.getContext(), entityType));
         event.addPatchedEntityRenderer(skirmisher(), entityType -> new PSkirmisherRenderer(event.getContext(), entityType));
         event.addPatchedEntityRenderer(legioner(), entityType -> new PLegionerRenderer(event.getContext(), entityType));

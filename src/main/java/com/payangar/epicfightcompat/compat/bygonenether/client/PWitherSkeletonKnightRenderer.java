@@ -1,7 +1,7 @@
-package com.payangar.epicfightcompat.compat.eternalnether.client;
+package com.payangar.epicfightcompat.compat.bygonenether.client;
 
-import fuzs.eternalnether.client.model.CorporModel;
-import fuzs.eternalnether.world.entity.monster.Corpor;
+import com.izofar.bygonenether.client.model.WitherSkeletonKnightModel;
+import com.izofar.bygonenether.entity.WitherSkeletonKnight;
 import com.payangar.epicfightcompat.compat.client.BakedMeshAccessor;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
@@ -18,28 +18,29 @@ import yesman.epicfight.client.renderer.patched.layer.PatchedItemInHandLayer;
 import yesman.epicfight.world.capabilities.entitypatch.mob.WitherSkeletonPatch;
 
 /**
- * Patched renderer for Eternal Nether's Corpor. The Corpor uses a custom
- * {@link CorporModel} (HumanoidModel with a 9x10x6 head) which we bake into an
- * EF SkinnedMesh via {@link HumanoidModelBaker#VANILLA_TRANSFORMER}. The mod's
- * texture is preserved automatically because EF pulls it from the original
- * {@code CorporRenderer.getTextureLocation} at render time.
+ * Patched renderer for the Wither Skeleton Knight. The custom model carries
+ * "bodywear" / "armwear" / "legwear" sub-parts as children of the standard
+ * HumanoidModel parts, so {@link HumanoidModelBaker#VANILLA_TRANSFORMER} walks
+ * them recursively and they get bound to the correct biped joints automatically.
  *
- * <p>The vanilla {@code HumanoidMobRenderer} contributes {@code ItemInHandLayer}
- * and {@code CustomHeadLayer}, so the patched equivalents are wired here to
- * drive equipped items along the EF armature.
+ * <p>The Knight wields melee weapons and a shield. Its vanilla renderer
+ * inherits {@code ItemInHandLayer} and {@code CustomHeadLayer} from
+ * {@code HumanoidMobRenderer}, so the patched equivalents will fire and drive
+ * the equipped items along the EF armature.
  */
-public class PCorporRenderer extends PatchedLivingEntityRenderer<Corpor, WitherSkeletonPatch<Corpor>,
-        CorporModel, HumanoidMobRenderer<Corpor, CorporModel>, SkinnedMesh> {
+public class PWitherSkeletonKnightRenderer extends PatchedLivingEntityRenderer<WitherSkeletonKnight, WitherSkeletonPatch<WitherSkeletonKnight>,
+        WitherSkeletonKnightModel, HumanoidMobRenderer<WitherSkeletonKnight, WitherSkeletonKnightModel>, SkinnedMesh> {
 
     private final AssetAccessor<SkinnedMesh> mesh;
 
-    public PCorporRenderer(EntityRendererProvider.Context context, EntityType<?> entityType) {
+    public PWitherSkeletonKnightRenderer(EntityRendererProvider.Context context, EntityType<?> entityType) {
         super(context, entityType);
 
-        CorporModel model = new CorporModel(CorporModel.createBodyLayer().bakeRoot());
+        WitherSkeletonKnightModel model = new WitherSkeletonKnightModel(
+                WitherSkeletonKnightModel.createBodyLayer().bakeRoot());
         SkinnedMesh baked = HumanoidModelBaker.VANILLA_TRANSFORMER.transformArmorModel(model);
         this.mesh = new BakedMeshAccessor(
-                ResourceLocation.fromNamespaceAndPath("epicfightcompat", "entity/corpor"),
+                ResourceLocation.fromNamespaceAndPath("epicfightcompat", "entity/wither_skeleton_knight"),
                 baked);
 
         this.addPatchedLayer(ItemInHandLayer.class, new PatchedItemInHandLayer<>());

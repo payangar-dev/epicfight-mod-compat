@@ -1,7 +1,7 @@
-package com.payangar.epicfightcompat.compat.eternalnether.client;
+package com.payangar.epicfightcompat.compat.bygonenether.client;
 
 import com.google.common.collect.ImmutableList;
-import fuzs.eternalnether.client.model.PiglinHunterModel;
+import com.izofar.bygonenether.client.model.PiglinHunterModel;
 import net.minecraft.client.model.geom.ModelPart;
 
 /**

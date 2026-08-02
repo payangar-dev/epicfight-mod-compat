@@ -1,9 +1,9 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.134'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.143'
 }
 
-version = "${mod_version}-mc${minecraft_version}-neoforge"
+version = "${mod_version}-mc${minecraft_version}-forge"
 group = group_id
 
 base {
@@ -11,7 +11,7 @@ base {
 }
 
 java {
-    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
     withSourcesJar()
 }
 
@@ -24,17 +24,12 @@ repositories {
             includeGroup 'maven.modrinth'
         }
     }
-    maven {
-        name = 'CurseMaven'
-        url = uri('https://www.cursemaven.com')
-        content {
-            includeGroup 'curse.maven'
-        }
-    }
 }
 
-neoForge {
-    version = neoforge_version
+legacyForge {
+    version = "${minecraft_version}-${forge_version}"
+
+    accessTransformers.from(file('src/main/resources/META-INF/accesstransformer.cfg'))
 
     parchment {
         mappingsVersion = parchment_mappings_version
@@ -44,13 +39,13 @@ neoForge {
     runs {
         client {
             client()
-            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
         }
 
         server {
             server()
             programArgument '--nogui'
-            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
         }
 
         data {
@@ -80,63 +75,81 @@ sourceSets.main.resources {
     srcDir 'src/generated/resources'
 }
 
-configurations {
-    localRuntime
-    runtimeClasspath.extendsFrom localRuntime
-}
-
+// Published mod jars for 1.20.1 are SRG-obfuscated, so every mod dependency goes
+// through the legacyForge mod* configurations to get remapped to Mojang names.
+// These configurations are not transitive: transitive mod dependencies (Zeta
+// for Quark, GeckoLib for Mowzie's, ...) must be declared explicitly.
+//
+// Every coordinate below pins a Modrinth *version id*, not a version number:
+// the same number is often published once per loader / MC version, and the
+// Modrinth maven then serves whichever file it resolves first (that is how a
+// 1.16.5 It Takes a Pillage and a 1.21.1 Mowzie's Mobs ended up on the 1.20.1
+// classpath). The human-readable version sits in gradle.properties.
 dependencies {
-    // Epic Fight — required runtime + compile dependency (published on Modrinth)
-    // Modrinth project: https://modrinth.com/mod/epic-fight
-    implementation "maven.modrinth:epic-fight:${epicfight_maven_version}"
+    // Epic Fight — required runtime + compile dependency
+    // Modrinth: https://modrinth.com/mod/epic-fight
+    modImplementation "maven.modrinth:epic-fight:${epicfight_maven_version}"
 
-    // Guard Villagers — optional compat target. Compile-only so the mod
-    // stays runnable without it; the guardvillagers module is gated on
+    // Guard Villagers — optional compat target. Compile-only so the mod stays
+    // runnable without it; the guardvillagers module is gated on
     // ModList.isLoaded("guardvillagers") at runtime.
-    // CurseForge: https://www.curseforge.com/minecraft/mc-mods/guard-villagers
-    compileOnly "curse.maven:guard-villagers-${guardvillagers_curse_project_id}:${guardvillagers_curse_file_id}"
-    localRuntime "curse.maven:guard-villagers-${guardvillagers_curse_project_id}:${guardvillagers_curse_file_id}"
+    modCompileOnly "maven.modrinth:guard-villagers:${guardvillagers_maven_version}"
+    modRuntimeOnly "maven.modrinth:guard-villagers:${guardvillagers_maven_version}"
 
     // Variants & Ventures — optional compat target. Same gating as Guard Villagers.
-    // CurseForge: https://www.curseforge.com/minecraft/mc-mods/variants-and-ventures
-    compileOnly "curse.maven:variants-and-ventures-${variantsandventures_curse_project_id}:${variantsandventures_curse_file_id}"
-    localRuntime "curse.maven:variants-and-ventures-${variantsandventures_curse_project_id}:${variantsandventures_curse_file_id}"
+    modCompileOnly "maven.modrinth:variants-and-ventures:${variantsandventures_maven_version}"
+    modRuntimeOnly "maven.modrinth:variants-and-ventures:${variantsandventures_maven_version}"
+    // Hard runtime dependencies of Variants & Ventures, needed by the dev runs.
+    modRuntimeOnly "maven.modrinth:yacl:${yacl_maven_version}"
+    modRuntimeOnly "maven.modrinth:resourceful-lib:${resourcefullib_maven_version}"
 
-    // Eternal Nether — optional compat target. Same gating as the others.
-    // CurseForge: https://www.curseforge.com/minecraft/mc-mods/eternal-nether
-    compileOnly "curse.maven:eternal-nether-${eternalnether_curse_project_id}:${eternalnether_curse_file_id}"
-    localRuntime "curse.maven:eternal-nether-${eternalnether_curse_project_id}:${eternalnether_curse_file_id}"
+    // Bygone Nether — optional compat target. Same gating as the others.
+    modCompileOnly "maven.modrinth:bygone-nether:${bygonenether_maven_version}"
+    modRuntimeOnly "maven.modrinth:bygone-nether:${bygonenether_maven_version}"
 
     // Illager Invasion — optional compat target. Same gating as the others.
-    // CurseForge: https://www.curseforge.com/minecraft/mc-mods/illager-invasion
-    compileOnly "curse.maven:illager-invasion-${illagerinvasion_curse_project_id}:${illagerinvasion_curse_file_id}"
-    localRuntime "curse.maven:illager-invasion-${illagerinvasion_curse_project_id}:${illagerinvasion_curse_file_id}"
+    modCompileOnly "maven.modrinth:illager-invasion:${illagerinvasion_maven_version}"
+    modCompileOnly "maven.modrinth:puzzles-lib:${puzzleslib_maven_version}"
+    modRuntimeOnly "maven.modrinth:illager-invasion:${illagerinvasion_maven_version}"
+    modRuntimeOnly "maven.modrinth:puzzles-lib:${puzzleslib_maven_version}"
 
-    // It Takes a Pillage (Continuation) — optional compat target. Same gating as the others.
-    // CurseForge: https://www.curseforge.com/minecraft/mc-mods/it-takes-a-pillage-continuation
-    compileOnly "curse.maven:it-takes-a-pillage-continuation-${ittakesapillage_curse_project_id}:${ittakesapillage_curse_file_id}"
-    localRuntime "curse.maven:it-takes-a-pillage-continuation-${ittakesapillage_curse_project_id}:${ittakesapillage_curse_file_id}"
+    // It Takes a Pillage — optional compat target. Same gating as the others.
+    modCompileOnly "maven.modrinth:it-takes-a-pillage:${ittakesapillage_maven_version}"
+    modRuntimeOnly "maven.modrinth:it-takes-a-pillage:${ittakesapillage_maven_version}"
 
-    // Quark — optional compat target. Same gating as the others.
-    // Pulls Zeta too, since Quark code we import (Forgotten entity, ForgottenModule,
-    // ForgottenClothingLayer, etc.) references Zeta types transitively.
-    // CurseForge: https://www.curseforge.com/minecraft/mc-mods/quark
-    //             https://www.curseforge.com/minecraft/mc-mods/zeta
-    compileOnly "curse.maven:quark-${quark_curse_project_id}:${quark_curse_file_id}"
-    compileOnly "curse.maven:zeta-${zeta_curse_project_id}:${zeta_curse_file_id}"
-    localRuntime "curse.maven:quark-${quark_curse_project_id}:${quark_curse_file_id}"
-    localRuntime "curse.maven:zeta-${zeta_curse_project_id}:${zeta_curse_file_id}"
+    // Quark — optional compat target. Pulls Zeta too, since the Quark code we
+    // import (Forgotten entity, ForgottenModule, ForgottenClothingLayer, etc.)
+    // references Zeta types transitively.
+    modCompileOnly "maven.modrinth:quark:${quark_maven_version}"
+    modCompileOnly "maven.modrinth:zeta:${zeta_maven_version}"
+    modRuntimeOnly "maven.modrinth:quark:${quark_maven_version}"
+    modRuntimeOnly "maven.modrinth:zeta:${zeta_maven_version}"
 
-    // Supplementaries — optional compat target. Same gating as the others.
-    // Pulls Moonlight Lib too: Supplementaries' ModEntities/PlundererModel signatures
-    // expose Moonlight types (RegSupplier, ImprovedFallingBlockEntity), so the compile
-    // classpath needs both.
-    // CurseForge: https://www.curseforge.com/minecraft/mc-mods/supplementaries
-    //             https://www.curseforge.com/minecraft/mc-mods/moonlight  (slug "selene")
-    compileOnly "curse.maven:supplementaries-${supplementaries_curse_project_id}:${supplementaries_curse_file_id}"
-    compileOnly "curse.maven:selene-${moonlight_curse_project_id}:${moonlight_curse_file_id}"
-    localRuntime "curse.maven:supplementaries-${supplementaries_curse_project_id}:${supplementaries_curse_file_id}"
-    localRuntime "curse.maven:selene-${moonlight_curse_project_id}:${moonlight_curse_file_id}"
+    // Datapack-only compat targets: nothing to compile against, but they are
+    // installed in the dev runs so the weapon mappings can be exercised in game.
+    modRuntimeOnly "maven.modrinth:simply-swords:${simplyswords_maven_version}"
+    modRuntimeOnly "maven.modrinth:simplymore:${simplymore_maven_version}"
+    modRuntimeOnly "maven.modrinth:irons-spells-n-spellbooks:${irons_spellbooks_maven_version}"
+    modRuntimeOnly "maven.modrinth:irons-lib:${ironslib_maven_version}"
+    modRuntimeOnly "maven.modrinth:playeranimator:${playeranimator_maven_version}"
+    modRuntimeOnly "maven.modrinth:curios:${curios_maven_version}"
+    // Mowzie's Mobs is deliberately NOT installed in the dev runs: Epic Fight's
+    // ClientConfig#onLoad walks every registered item, which calls
+    // ItemWroughtHelm#canBeDepleted, which reads a Forge config value before the
+    // configs are loaded. Forge only turns that into a hard crash in a dev
+    // environment, so the mapping still works in production — but it makes
+    // runClient unusable. Re-add it locally if you need to test that module.
+    // modRuntimeOnly "maven.modrinth:mowzies-mobs:${mowziesmobs_maven_version}"
+    modRuntimeOnly "maven.modrinth:darker-depths:${darkerdepths_maven_version}"
+    modRuntimeOnly "maven.modrinth:farmers-delight:${farmersdelight_maven_version}"
+    modRuntimeOnly "maven.modrinth:hearth-and-harvest:${hearthandharvest_maven_version}"
+    modRuntimeOnly "maven.modrinth:mutant-monsters:${mutantmonsters_maven_version}"
+    modRuntimeOnly "maven.modrinth:bossesrise:${block_factorys_bosses_maven_version}"
+
+    // Shared libraries the compat targets depend on at runtime.
+    modRuntimeOnly "maven.modrinth:geckolib:${geckolib_maven_version}"
+    modRuntimeOnly "maven.modrinth:architectury-api:${architectury_maven_version}"
+    modRuntimeOnly "maven.modrinth:cloth-config:${clothconfig_maven_version}"
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -148,12 +161,12 @@ tasks.named('processResources', ProcessResources).configure {
             description           : description,
             license               : license,
             minecraft_version_range: minecraft_version_range,
-            neoforge_version_range: neoforge_version_range,
+            forge_version_range   : forge_version_range,
             loader_version_range  : loader_version_range,
             epicfight_version_range: epicfight_version_range,
             guardvillagers_version_range: guardvillagers_version_range,
             variantsandventures_version_range: variantsandventures_version_range,
-            eternalnether_version_range: eternalnether_version_range,
+            bygonenether_version_range: bygonenether_version_range,
             illagerinvasion_version_range: illagerinvasion_version_range,
             ittakesapillage_version_range: ittakesapillage_version_range,
             irons_spellbooks_version_range: irons_spellbooks_version_range,
@@ -163,15 +176,13 @@ tasks.named('processResources', ProcessResources).configure {
             darkerdepths_version_range: darkerdepths_version_range,
             quark_version_range   : quark_version_range,
             block_factorys_bosses_version_range: block_factorys_bosses_version_range,
-            supplementaries_version_range: supplementaries_version_range,
-            rearm_version_range   : rearm_version_range,
             farmersdelight_version_range: farmersdelight_version_range,
             hearthandharvest_version_range: hearthandharvest_version_range,
             mutantmonsters_version_range: mutantmonsters_version_range,
     ]
     inputs.properties replaceProperties
 
-    filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
         expand replaceProperties
     }
 }

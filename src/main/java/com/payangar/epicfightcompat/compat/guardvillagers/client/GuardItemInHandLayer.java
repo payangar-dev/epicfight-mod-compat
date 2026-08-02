@@ -8,9 +8,9 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ProjectileWeaponItem;
-import tallestegg.guardvillagers.common.entities.Guard;
+import tallestegg.guardvillagers.entities.Guard;
 import yesman.epicfight.api.utils.math.OpenMatrix4f;
-import yesman.epicfight.client.events.engine.RenderEngine;
+import yesman.epicfight.client.ClientEngine;
 import yesman.epicfight.client.renderer.patched.layer.PatchedLayer;
 
 /**
@@ -27,8 +27,8 @@ public class GuardItemInHandLayer extends PatchedLayer<Guard, GuardPatch, Humano
                                 PoseStack poseStack, MultiBufferSource buffer, int packedLight, OpenMatrix4f[] poses,
                                 float bob, float yRot, float xRot, float partialTicks) {
         ItemStack mainHand = guard.getMainHandItem();
-        if (!mainHand.isEmpty() && entitypatch.isMainhandItemValid()) {
-            RenderEngine.getInstance().getItemRenderer(mainHand)
+        if (!mainHand.isEmpty()) {
+            ClientEngine.getInstance().renderEngine.getItemRenderer(mainHand)
                     .renderItemInHand(mainHand, entitypatch, InteractionHand.MAIN_HAND, poses, buffer, poseStack, packedLight, partialTicks);
         }
 
@@ -39,7 +39,7 @@ public class GuardItemInHandLayer extends PatchedLayer<Guard, GuardPatch, Humano
         if (mainHand.getItem() instanceof ProjectileWeaponItem) {
             return;
         }
-        RenderEngine.getInstance().getItemRenderer(offHand)
+        ClientEngine.getInstance().renderEngine.getItemRenderer(offHand)
                 .renderItemInHand(offHand, entitypatch, InteractionHand.OFF_HAND, poses, buffer, poseStack, packedLight, partialTicks);
     }
 }

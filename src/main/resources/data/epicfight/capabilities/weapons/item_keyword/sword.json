@@ -3,6 +3,9 @@
 		"simplyswords:[^_]+_warglaive",
 		"simplyswords:[^_]+_chakram",
 		"simplyswords:[^_]+_twinblade",
+		"simplymore:[^_]+_warglaive",
+		"simplymore:[^_]+_chakram",
+		"simplymore:[^_]+_twinblade",
 		"simplymore:[^_]+_backhand_blade"
 	]
 }

@@ -18,9 +18,7 @@ import yesman.epicfight.world.capabilities.entitypatch.mob.VindicatorPatch;
  * (potion-thrower), and Basher (for visual consistency across the module).
  */
 public class BipedIdleVindicatorPatch<T extends PathfinderMob> extends VindicatorPatch<T> {
-    public BipedIdleVindicatorPatch(T original) {
-        super(original);
-    }
+    public BipedIdleVindicatorPatch() {}
 
     @Override
     public void initAnimator(Animator animator) {

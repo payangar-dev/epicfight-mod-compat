@@ -4,7 +4,7 @@ import com.payangar.epicfightcompat.compat.client.BakedMeshAccessor;
 import net.minecraft.client.model.SkeletonModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.SkeletonRenderer;
+import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import org.violetmoon.quark.content.mobs.client.layer.forgotten.ForgottenClothingLayer;
@@ -40,7 +40,7 @@ import yesman.epicfight.world.capabilities.entitypatch.mob.WitherSkeletonPatch;
  * </ul>
  */
 public class PForgottenRenderer extends PHumanoidRenderer<Forgotten, WitherSkeletonPatch<Forgotten>,
-        SkeletonModel<Forgotten>, SkeletonRenderer<Forgotten>, HumanoidMesh> {
+        SkeletonModel<Forgotten>, HumanoidMobRenderer<Forgotten, SkeletonModel<Forgotten>>, HumanoidMesh> {
 
     public PForgottenRenderer(EntityRendererProvider.Context context, EntityType<?> entityType) {
         super(Meshes.SKELETON, context, entityType);

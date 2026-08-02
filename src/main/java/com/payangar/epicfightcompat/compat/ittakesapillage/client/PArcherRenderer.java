@@ -1,7 +1,7 @@
 package com.payangar.epicfightcompat.compat.ittakesapillage.client;
 
-import com.izofar.takesapillage.common.entity.Archer;
-import com.izofar.takesapillage.common.init.ItTakesPillageEntityModelLayers;
+import com.izofar.takesapillage.entity.Archer;
+import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -18,10 +18,10 @@ import yesman.epicfight.world.capabilities.entitypatch.MobPatch;
  * <p>We ride EF's stock {@code Meshes.ILLAGER} and inherit
  * {@link PIllagerRenderer}'s default {@code PatchedItemInHandLayer} so the bow
  * always shows. EF's mesh ships no hat cube, so we re-attach the Archer hood
- * via {@link IllagerHatLayer} bound to the mod's own model layer (which uses
- * the standard {@code IllagerModel.createBodyLayer} cube, drawn with the
+ * via {@link IllagerHatLayer} bound to {@code ModelLayers.EVOKER} -- the very
+ * layer the mod renderer bakes its {@code IllagerModel} from -- drawn with the
  * Archer texture so the UV region at {@code texOffs(32, 0)} resolves to the
- * correct pixels).
+ * correct pixels.
  *
  * <p>Bound to a {@code VindicatorPatch}-based combat rig because
  * {@code PillagerPatch} is locked to vanilla {@code Pillager}. The bow attack
@@ -37,6 +37,6 @@ public class PArcherRenderer extends PIllagerRenderer<Archer, MobPatch<Archer>> 
     public PArcherRenderer(EntityRendererProvider.Context context, EntityType<?> entityType) {
         super(context, entityType);
         this.addCustomLayer(new IllagerHatLayer<>(context.getModelSet(),
-                ItTakesPillageEntityModelLayers.ARCHER, archer -> ARCHER_TEXTURE));
+                ModelLayers.EVOKER, archer -> ARCHER_TEXTURE));
     }
 }

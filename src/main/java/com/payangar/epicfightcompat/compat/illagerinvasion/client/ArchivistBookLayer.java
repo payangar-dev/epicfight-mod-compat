@@ -70,7 +70,8 @@ public class ArchivistBookLayer extends PatchedLayer<Archivist, EvokerPatch<Arch
             this.book.setupAnim(0.0F, 0.0F, 0.0F, 0.0F);
         }
         VertexConsumer vertexConsumer = BOOK_LOCATION.buffer(buffer, RenderType::entitySolid);
-        this.book.renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY);
+        this.book.renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY,
+                1.0F, 1.0F, 1.0F, 1.0F);
         poseStack.popPose();
     }
 }

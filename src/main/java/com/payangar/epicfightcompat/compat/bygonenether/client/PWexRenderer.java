@@ -1,7 +1,7 @@
-package com.payangar.epicfightcompat.compat.eternalnether.client;
+package com.payangar.epicfightcompat.compat.bygonenether.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import fuzs.eternalnether.client.model.WexModel;
+import com.izofar.bygonenether.client.model.WexModel;
 import com.payangar.epicfightcompat.compat.client.BakedMeshAccessor;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -18,7 +18,7 @@ import yesman.epicfight.client.renderer.patched.entity.PatchedLivingEntityRender
 import yesman.epicfight.world.capabilities.entitypatch.mob.VexPatch;
 
 /**
- * Patched renderer for Eternal Nether's Wex (Vex variant). The custom
+ * Patched renderer for Bygone Nether's Wex (Vex variant). The custom
  * {@link WexModel} overrides {@code bodyParts()} to include its wings on top of
  * the standard HumanoidModel parts, so {@link HumanoidModelBaker#VANILLA_TRANSFORMER}
  * picks them up and bakes them as extra chest-bound partitions.

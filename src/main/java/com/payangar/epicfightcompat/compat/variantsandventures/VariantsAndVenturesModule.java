@@ -7,17 +7,18 @@ import com.faboslav.variantsandventures.common.entity.mob.VerdantEntity;
 import com.faboslav.variantsandventures.common.init.VariantsAndVenturesEntityTypes;
 import com.payangar.epicfightcompat.EpicFightCompat;
 import com.payangar.epicfightcompat.compat.CompatModule;
+import com.payangar.epicfightcompat.compat.EpicFightPatchHelper;
 import com.payangar.epicfightcompat.compat.EpicFightAttributeHelper;
 import com.payangar.epicfightcompat.compat.variantsandventures.client.PGelidRenderer;
 import com.payangar.epicfightcompat.compat.variantsandventures.client.PMurkRenderer;
 import com.payangar.epicfightcompat.compat.variantsandventures.client.PThicketRenderer;
 import com.payangar.epicfightcompat.compat.variantsandventures.client.PVerdantRenderer;
 import net.minecraft.world.entity.EntityType;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
-import yesman.epicfight.api.client.event.types.registry.RegisterPatchedRenderersEvent;
-import yesman.epicfight.api.event.types.registry.EntityPatchRegistryEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.event.entity.EntityAttributeModificationEvent;
+import yesman.epicfight.api.client.forgeevent.PatchedRenderersEvent;
+import yesman.epicfight.api.forgeevent.EntityPatchRegistryEvent;
 import yesman.epicfight.gameasset.Armatures;
 import yesman.epicfight.world.capabilities.entitypatch.mob.SkeletonPatch;
 import yesman.epicfight.world.capabilities.entitypatch.mob.ZombiePatch;
@@ -63,11 +64,11 @@ public final class VariantsAndVenturesModule implements CompatModule {
 
         // GelidEntity / ThicketEntity extend Zombie -> ZombiePatch works because
         // its type parameter is bounded as <T extends PathfinderMob>.
-        if (gelid != null) event.registerEntityPatch(gelid, ZombiePatch::new);
-        if (thicket != null) event.registerEntityPatch(thicket, ZombiePatch::new);
+        if (gelid != null) EpicFightPatchHelper.registerEntityPatch(event, gelid, ZombiePatch::new);
+        if (thicket != null) EpicFightPatchHelper.registerEntityPatch(event, thicket, ZombiePatch::new);
         // MurkEntity / VerdantEntity extend Skeleton -> SkeletonPatch on the same logic.
-        if (murk != null) event.registerEntityPatch(murk, SkeletonPatch::new);
-        if (verdant != null) event.registerEntityPatch(verdant, SkeletonPatch::new);
+        if (murk != null) EpicFightPatchHelper.registerEntityPatch(event, murk, SkeletonPatch::new);
+        if (verdant != null) EpicFightPatchHelper.registerEntityPatch(event, verdant, SkeletonPatch::new);
     }
 
     @Override
@@ -85,7 +86,7 @@ public final class VariantsAndVenturesModule implements CompatModule {
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public void registerPatchedRenderers(RegisterPatchedRenderersEvent.AddEntity event) {
+    public void registerPatchedRenderers(PatchedRenderersEvent.Add event) {
         EntityType<GelidEntity> gelid = VariantsAndVenturesEntityTypes.GELID.get();
         EntityType<ThicketEntity> thicket = VariantsAndVenturesEntityTypes.THICKET.get();
         EntityType<MurkEntity> murk = VariantsAndVenturesEntityTypes.MURK.get();

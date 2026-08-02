@@ -1,16 +1,17 @@
 package com.payangar.epicfightcompat.compat.quark;
 
 import com.payangar.epicfightcompat.compat.CompatModule;
+import com.payangar.epicfightcompat.compat.EpicFightPatchHelper;
 import com.payangar.epicfightcompat.compat.EpicFightAttributeHelper;
 import com.payangar.epicfightcompat.compat.quark.client.PForgottenRenderer;
 import net.minecraft.world.entity.EntityType;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.event.entity.EntityAttributeModificationEvent;
 import org.violetmoon.quark.content.mobs.entity.Forgotten;
 import org.violetmoon.quark.content.mobs.module.ForgottenModule;
-import yesman.epicfight.api.client.event.types.registry.RegisterPatchedRenderersEvent;
-import yesman.epicfight.api.event.types.registry.EntityPatchRegistryEvent;
+import yesman.epicfight.api.client.forgeevent.PatchedRenderersEvent;
+import yesman.epicfight.api.forgeevent.EntityPatchRegistryEvent;
 import yesman.epicfight.gameasset.Armatures;
 import yesman.epicfight.world.capabilities.entitypatch.mob.WitherSkeletonPatch;
 
@@ -19,7 +20,7 @@ import yesman.epicfight.world.capabilities.entitypatch.mob.WitherSkeletonPatch;
  * JSON -- because the {@code "preset": ...} route swaps out the custom
  * {@code ForgottenRenderer} for the vanilla EF skeleton renderer, dropping the
  * dark body texture, the clothing overlay, the glowing eyes, and the sheathed
- * weapon shown on the hip. Same rationale as {@code EternalNetherModule} /
+ * weapon shown on the hip. Same rationale as {@code BygoneNetherModule} /
  * {@code IllagerInvasionModule}.
  *
  * <p>Mapping:
@@ -64,7 +65,7 @@ public final class QuarkModule implements CompatModule {
     @Override
     public void registerEntityPatches(EntityPatchRegistryEvent event) {
         EntityType<Forgotten> forgotten = ForgottenModule.forgottenType;
-        event.registerEntityPatch(forgotten, WitherSkeletonPatch::new);
+        EpicFightPatchHelper.registerEntityPatch(event, forgotten, WitherSkeletonPatch::new);
     }
 
     @Override
@@ -74,7 +75,7 @@ public final class QuarkModule implements CompatModule {
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public void registerPatchedRenderers(RegisterPatchedRenderersEvent.AddEntity event) {
+    public void registerPatchedRenderers(PatchedRenderersEvent.Add event) {
         EntityType<Forgotten> forgotten = ForgottenModule.forgottenType;
         event.addPatchedEntityRenderer(forgotten, entityType -> new PForgottenRenderer(event.getContext(), entityType));
     }

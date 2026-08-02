@@ -1,6 +1,6 @@
-package com.payangar.epicfightcompat.compat.eternalnether.client;
+package com.payangar.epicfightcompat.compat.bygonenether.client;
 
-import fuzs.eternalnether.world.entity.monster.piglin.PiglinPrisoner;
+import com.izofar.bygonenether.entity.PiglinPrisoner;
 import net.minecraft.client.model.PiglinModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;

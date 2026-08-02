@@ -1,5 +1,6 @@
 {
 	"regexes": [
-		"simplyswords:[^_]+_katana"
+		"simplyswords:[^_]+_katana",
+		"simplymore:[^_]+_katana"
 	]
 }

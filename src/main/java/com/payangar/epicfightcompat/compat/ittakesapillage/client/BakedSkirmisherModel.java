@@ -1,6 +1,6 @@
 package com.payangar.epicfightcompat.compat.ittakesapillage.client;
 
-import com.izofar.takesapillage.common.entity.Skirmisher;
+import com.izofar.takesapillage.entity.Skirmisher;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 

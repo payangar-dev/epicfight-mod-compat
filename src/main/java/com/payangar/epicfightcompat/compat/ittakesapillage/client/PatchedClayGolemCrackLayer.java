@@ -1,16 +1,16 @@
 package com.payangar.epicfightcompat.compat.ittakesapillage.client;
 
 import com.google.common.collect.ImmutableMap;
-import com.izofar.takesapillage.common.client.render.entity.model.ClayGolemModel;
-import com.izofar.takesapillage.common.client.render.entity.renderer.layer.ClayGolemCrackinessLayer;
-import com.izofar.takesapillage.common.entity.ClayGolem;
+import com.izofar.takesapillage.client.model.ClayGolemModel;
+import com.izofar.takesapillage.client.renderer.layer.ClayGolemCrackinessLayer;
+import com.izofar.takesapillage.entity.ClayGolem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.payangar.epicfightcompat.compat.ittakesapillage.ClayGolemPatch;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.Crackiness;
+import net.minecraft.world.entity.animal.IronGolem;
 import yesman.epicfight.api.asset.AssetAccessor;
 import yesman.epicfight.api.client.model.SkinnedMesh;
 import yesman.epicfight.api.utils.math.OpenMatrix4f;
@@ -31,12 +31,12 @@ import java.util.Map;
 public class PatchedClayGolemCrackLayer extends ModelRenderLayer<ClayGolem, ClayGolemPatch,
         ClayGolemModel, ClayGolemCrackinessLayer, SkinnedMesh> {
 
-    private static final Map<Crackiness.Level, ResourceLocation> CRACK_MAP = ImmutableMap.of(
-            Crackiness.Level.LOW,
+    private static final Map<IronGolem.Crackiness, ResourceLocation> CRACK_MAP = ImmutableMap.of(
+            IronGolem.Crackiness.LOW,
             ResourceLocation.fromNamespaceAndPath("takesapillage", "textures/entity/clay_golem/clay_golem_crackiness_low.png"),
-            Crackiness.Level.MEDIUM,
+            IronGolem.Crackiness.MEDIUM,
             ResourceLocation.fromNamespaceAndPath("takesapillage", "textures/entity/clay_golem/clay_golem_crackiness_medium.png"),
-            Crackiness.Level.HIGH,
+            IronGolem.Crackiness.HIGH,
             ResourceLocation.fromNamespaceAndPath("takesapillage", "textures/entity/clay_golem/clay_golem_crackiness_high.png"));
 
     public PatchedClayGolemCrackLayer(AssetAccessor<SkinnedMesh> mesh) {
@@ -48,9 +48,9 @@ public class PatchedClayGolemCrackLayer extends ModelRenderLayer<ClayGolem, Clay
                                 ClayGolemCrackinessLayer vanillaLayer,
                                 PoseStack poseStack, MultiBufferSource buffer, int packedLight,
                                 OpenMatrix4f[] poses, float bob, float yRot, float xRot, float partialTicks) {
-        Crackiness.Level crack = clayGolem.getCrackiness();
+        IronGolem.Crackiness crack = clayGolem.getCrackiness();
 
-        if (crack != Crackiness.Level.NONE) {
+        if (crack != IronGolem.Crackiness.NONE) {
             this.mesh.get().draw(poseStack, buffer, RenderType.entityCutoutNoCull(CRACK_MAP.get(crack)),
                     packedLight, 1.0F, 1.0F, 1.0F, 1.0F, OverlayTexture.NO_OVERLAY,
                     entitypatch.getArmature(), poses);

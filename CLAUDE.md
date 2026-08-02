@@ -1,6 +1,6 @@
 # Epic Fight Compat — Principes du projet
 
-Mod NeoForge 1.21.1 qui rend les **entités** et les **armes** d'autres mods compatibles avec **Epic Fight** quand un mapping vers un preset vanilla déjà pris en charge par EF a du sens.
+Mod Forge 1.20.1 qui rend les **entités** et les **armes** d'autres mods compatibles avec **Epic Fight** quand un mapping vers un preset vanilla déjà pris en charge par EF a du sens.
 
 ## Objectif
 
@@ -12,11 +12,13 @@ Pour chaque mod cible, deux scopes possibles :
 
 **Armes** :
 - Si une arme du mod hérite d'une classe vanilla déjà gérée par EF (`SwordItem`, `AxeItem`, `BowItem`, `CrossbowItem`, etc.) et qu'un preset EF colle à son archétype (sword, greatsword, longsword, dagger, spear, tachi…) → on lui assigne explicitement ce preset via le datapack `capabilities/weapons/`.
-- Si l'arme n'a pas d'équivalent EF naturel (scythe, staff/wand de spell-casting, arme exotique) → **on ne fait rien**. Soit elle reste vanilla (cas des `CastingItem`), soit elle tombe sur le fallback class-hierarchy d'EF (les `SwordItem` deviennent `epicfight:bokken` par défaut). Mieux vaut un défaut neutre qu'une animation incohérente.
+- Si l'arme n'a pas d'équivalent EF naturel (scythe, staff/wand de spell-casting, arme exotique) → **on ne fait rien**. Soit elle reste vanilla (cas des `CastingItem`), soit elle tombe sur le fallback class-hierarchy d'EF (les `SwordItem` deviennent `epicfight:sword` par défaut sur 1.20.1). Mieux vaut un défaut neutre qu'une animation incohérente.
 
 ## Comment Epic Fight expose la compat (faits vérifiés)
 
-Source : `~/Minecraft/mods/.sources/epic-fight/` branche `1.21.1` (libs.versions.toml = `21.17.3` au moment de la dernière analyse, le runtime cible la release Modrinth `21.17.3.1` qui inclut un patch de build post-source).
+Source : `~/Minecraft/mods/.sources/epic-fight/` branche `1.20.1` (gradle.properties = `20.14.17`, qui correspond exactement à la release Modrinth `20.14.17-mc1.20.1-forge` ciblée au runtime).
+
+> **Branche divergente.** Cette branche cible Forge 1.20.1 ; `main`/`1.21.1` cible NeoForge 1.21.1. Les deux ne doivent pas être mergées : le loader, les packages d'Epic Fight, les versions des mods cibles et une partie des mappings diffèrent. Les écarts sont recensés dans « Écarts avec la branche 1.21.1 » en fin de document.
 
 ### Système data-driven
 
@@ -33,7 +35,7 @@ Source : `~/Minecraft/mods/.sources/epic-fight/` branche `1.21.1` (libs.versions
 
 ### Attributs EF — point Java incontournable
 
-Epic Fight n'ajoute ses attributs custom (`IMPACT`, `ARMOR_NEGATION`, `STUN_ARMOR`, `MAX_STRIKES`, `WEIGHT`, plus variantes `OFFHAND_*` pour les humanoïdes) qu'aux EntityTypes vanilla codés en dur dans `yesman.epicfight.registry.entries.EpicFightAttributes.Attributes#entityAttributeModificationEvent`. Pour qu'un patch fonctionne réellement sur une entité externe, **on doit subscribe `EntityAttributeModificationEvent` côté mod et appeler `event.add(entityType, EpicFightAttributes.IMPACT)` etc. nous-mêmes**. C'est l'unique partie qui ne peut pas être 100 % datapack.
+Epic Fight n'ajoute ses attributs custom (`IMPACT`, `ARMOR_NEGATION`, `STUN_ARMOR`, `MAX_STRIKES`, `WEIGHT`, plus variantes `OFFHAND_*` pour les humanoïdes) qu'aux EntityTypes vanilla codés en dur dans `yesman.epicfight.world.entity.ai.attribute.EpicFightAttributes#entityAttributeModificationEvent`. Pour qu'un patch fonctionne réellement sur une entité externe, **on doit subscribe `EntityAttributeModificationEvent` (mod bus Forge) côté mod et appeler `event.add(entityType, EpicFightAttributes.IMPACT.get())` etc. nous-mêmes** (les attributs sont des `RegistryObject<Attribute>` en 1.20.1, d'où le `.get()`). C'est l'unique partie qui ne peut pas être 100 % datapack.
 
 Helpers à mimer (privés dans EF, dupliqués chez nous dans `EpicFightAttributeHelper`) :
 - `common(entityType, event)` → attributs de base : `WEIGHT`, `ARMOR_NEGATION`, `IMPACT`, `MAX_STRIKES`, `STUN_ARMOR`.
@@ -41,7 +43,7 @@ Helpers à mimer (privés dans EF, dupliqués chez nous dans `EpicFightAttribute
 
 ### API Java alternative (cas avancés)
 
-`EpicFightEventHooks.Registry.ENTITY_PATCH` permet d'enregistrer un patch programmatiquement. Utile si :
+`yesman.epicfight.api.forgeevent.EntityPatchRegistryEvent` (mod bus Forge) permet d'enregistrer un patch programmatiquement. Il expose la map brute `Map<EntityType<?>, Function<Entity, Supplier<EntityPatch<?>>>>` via `getTypeEntry()` ; on passe par le wrapper maison `EpicFightPatchHelper.registerEntityPatch(...)`. Les constructeurs de patch EF sont **sans argument** sur cette version (l'entité arrive via `EntityPatch#onConstructed`). Utile si :
 - On veut écrire un `EntityPatch` custom (animations spécifiques, comportements particuliers).
 - Une entité ne correspond à aucun preset vanilla mais qu'on veut quand même la patcher.
 
@@ -57,8 +59,9 @@ Inutile pour le cas standard "même chose qu'un zombie vanilla mais avec une aut
   ```json
   { "type": "epicfight:greatsword" }
   ```
-- Presets builtin (cf. `yesman.epicfight.registry.entries.EpicFightItemCapabilityPresets`) :
-  `epicfight:{axe, sword, greatsword, longsword, uchigatana, dagger, trident, shield, pickaxe, shovel, hoe, bokken, spear, tachi, fist, bow, crossbow}`.
+- Presets builtin (cf. `WeaponTypeReloadListener#registerDefaultWeaponTypes` + `WeaponCapabilityPresets`) :
+  `epicfight:{axe, fist, hoe, pickaxe, shovel, sword, spear, greatsword, uchigatana, tachi, longsword, dagger, bow, crossbow, trident, shield}`.
+  **Pas de `bokken` en 1.20.1** (preset introduit plus tard) : ne pas le référencer dans un JSON ni dans un `item_keyword`.
 - Champs optionnels supportés : `attributes` (par style : `one_hand`, `two_hand`, `common`, etc., avec `impact`, `armor_negation`, `max_strikes`, `damage_bonus`, `speed_bonus`), `swing_sound`, `hit_sound`, `hit_particle`, `custom_tags`, `collider`, `variations`, `custom_data`.
 
 ### Cascade de résolution
@@ -67,11 +70,11 @@ Inutile pour le cas standard "même chose qu'un zombie vanilla mais avec une aut
 1. **JSON explicite** (`capabilities/weapons/<item>.json`) — priorité max.
 2. **Regex de path** (`capabilities/weapons/item_keyword/<type>.json`). Les regexes EF par défaut sont `.*_sword`, `.*_dagger`, `.*_longsword`, `.*_greatsword`, `.*_spear`, `.*_tachi`, `.*_uchigatana`, `.*_axe`, `.*_bow`, `.*_crossbow`, `.*_pickaxe`, `.*_shovel`, `.*_hoe`, `.*_fist`. Le matching est ancré (équivalent `String.matches()` Java) et s'applique à la **resource location complète** (`<namespace>:<path>`), ce qui permet de scoper des regexes à un mod précis (cf. section "Stratégie regex" ci-dessous).
 3. **Fallback par classe** (`registerWeaponTypesByClass`) :
-   - `SwordItem` → `epicfight:bokken` (le sword preset générique)
+   - `SwordItem` → `epicfight:sword` (en 1.21.1 le défaut est `bokken`)
    - `AxeItem` → `axe`, `PickaxeItem` → `pickaxe`, `ShovelItem` → `shovel`, `HoeItem` → `hoe`
    - `BowItem` → `bow`, `CrossbowItem` → `crossbow`, `ShieldItem` → `shield`, `ArmorItem` → `armor`, `MapItem` → `map`
 
-Conséquence importante : **un item qui n'hérite d'aucune de ces classes (ex : `CastingItem`) n'obtient aucune capability EF** et reste vanilla. Inversement, un `SwordItem` aura toujours au moins le preset BOKKEN — il n'y a pas de mécanisme pour opt-out d'une capability tout en restant un `SwordItem`.
+Conséquence importante : **un item qui n'hérite d'aucune de ces classes (ex : `CastingItem`) n'obtient aucune capability EF** et reste vanilla. Inversement, un `SwordItem` aura toujours au moins le preset SWORD — il n'y a pas de mécanisme pour opt-out d'une capability tout en restant un `SwordItem`.
 
 ### Stratégie regex pour mods à grand catalogue
 
@@ -87,7 +90,7 @@ Exception au principe "un sous-package par mod cible" : ces fichiers `item_keywo
 
 ### API Java alternative (cas avancés)
 
-`EpicFightEventHooks.Registry.WEAPON_CAPABILITY_PRESET` permet d'enregistrer un nouveau preset (nouveau type d'arme) programmatiquement. Utile uniquement si on veut créer un preset custom (animations dédiées). Inutile pour assigner un preset existant à une arme externe — le datapack suffit.
+`yesman.epicfight.api.forgeevent.WeaponCapabilityPresetRegistryEvent` permet d'enregistrer un nouveau preset (nouveau type d'arme) programmatiquement. Utile uniquement si on veut créer un preset custom (animations dédiées). Inutile pour assigner un preset existant à une arme externe — le datapack suffit.
 
 ## Architecture du mod
 
@@ -98,6 +101,7 @@ com.payangar.epicfightcompat
 │  ├─ CompatModule                        # Interface contrat d'un module par mod
 │  ├─ CompatRegistry                      # Liste les modules + active selon ModList
 │  ├─ EpicFightAttributeHelper            # Réplique common/humanoid d'EF
+│  ├─ EpicFightPatchHelper                # Wrappe la map brute d'EntityPatchRegistryEvent
 │  └─ <targetmodid>
 │     └─ <TargetMod>Module                # Implémentation par mod cible
 └─ resources
@@ -114,8 +118,8 @@ com.payangar.epicfightcompat
 1. **Un sous-package par mod cible.** Pas de logique partagée enfouie dans un dieu-objet.
 2. **Activation conditionnelle.** Chaque module déclare son `requiredModId()`. Le registry n'appelle un module que si `ModList.get().isLoaded(modId)`.
 3. **Échec silencieux non-bloquant.** Si un module crashe, on log l'erreur et on continue les autres modules — la compat d'un mod ne doit pas casser celle des autres.
-4. **Pas de mixin gratuit.** On s'appuie sur les hooks officiels d'Epic Fight (datapack + `EntityAttributeModificationEvent` + éventuellement `EpicFightEventHooks.Registry.ENTITY_PATCH`). Pas de mixin tant que ces hooks suffisent.
-5. **Dépendances optional.** Dans `neoforge.mods.toml`, tout mod cible est déclaré `type = "optional"` avec `ordering = "AFTER"`. Seul `epicfight` est `required`.
+4. **Pas de mixin gratuit.** On s'appuie sur les hooks officiels d'Epic Fight (datapack + `EntityAttributeModificationEvent` + éventuellement `EntityPatchRegistryEvent` / `PatchedRenderersEvent.Add`). Pas de mixin tant que ces hooks suffisent.
+5. **Dépendances optional.** Dans `mods.toml`, tout mod cible est déclaré `mandatory = false` avec `ordering = "AFTER"` (Forge 1.20.1 utilise `mandatory`, pas `type`). Seul `epicfight` est `mandatory = true`.
 
 ## Procédure pour ajouter un nouveau mod cible
 
@@ -135,7 +139,8 @@ com.payangar.epicfightcompat
    - Entités : `data/<targetmodid>/epicfight_mobpatch/<entity_path>.json`.
    - Armes : `data/<targetmodid>/capabilities/weapons/<item_path>.json`.
 6. **Référencer le module** dans `CompatRegistry.MODULES`.
-7. **Déclarer la dépendance optionnelle** dans `src/main/resources/META-INF/neoforge.mods.toml` + `gradle.properties` (version range) + `build.gradle` (`replaceProperties`).
+7. **Déclarer la dépendance optionnelle** dans `src/main/resources/META-INF/mods.toml` + `gradle.properties` (version range) + `build.gradle` (`replaceProperties`).
+   Si le module a besoin du mod cible à la compilation, l'ajouter en `modCompileOnly` + `modRuntimeOnly` (jamais `compileOnly` : les jars 1.20.1 sont en SRG et doivent passer par le remap de MDG legacyForge).
 8. **Tester** en runtime : lancer le client avec EF + le mod cible, et selon le scope :
    - Entités : spawn une entité, vérifier animations EF + attributs (barre de stun, impact damage).
    - Armes : équiper l'arme, vérifier que le moveset EF correspondant s'applique (combos, hit-stop, collider).
@@ -151,3 +156,41 @@ com.payangar.epicfightcompat
 
 - **Bruit de log si mod cible absent** : nos JSONs sont chargés inconditionnellement par le datapack du mod, donc EF logguera `Mob Patch Exception: No Entity named variantsandventures:gelid` (entités) ou `Item Capability Exception: No item named irons_spellbooks:claymore` (armes) quand le mod n'est pas installé. C'est un warning, pas une erreur — comportement informatif. À traiter si ça devient gênant.
 - **Comportements vanilla préservés** : `MobPatch#selectGoalToRemove` ne supprime que `MeleeAttackGoal`, `RangedAttackGoal`, `AnimatedAttackGoal`, `TargetChasingGoal`. Les goals custom qui héritent directement de `Goal` (ex : `GelidSnowballRangedAttackGoal` chez V&V) survivent au patch EF. Bien pour préserver les capacités spéciales, mais peut produire des comportements composites parfois étranges.
+
+## Écarts avec la branche 1.21.1
+
+Recensés pendant le portage ; à connaître avant de transposer un changement d'une branche à l'autre.
+
+### Loader et build
+- `net.neoforged.moddev.legacyforge` (même MDG 2.x, mode legacy) au lieu du plugin NeoForge, Java 17, Gradle 8.14.4 (Gradle 9 casse : `JvmVendorSpec.IBM_SEMERU` a disparu).
+- `META-INF/mods.toml` (clé `mandatory`) au lieu de `neoforge.mods.toml` (clé `type`), `pack_format` 15.
+- `@Mod` avec un constructeur `EpicFightCompat(FMLJavaModLoadingContext context)` ; les hooks passent par le mod bus Forge.
+- **Access transformers en noms SRG** (`f_104212_` pour `ModelPart.cubes`, etc.), pas en noms Mojang.
+- Forge 47.4.4 rétroporte `ResourceLocation.parse` / `fromNamespaceAndPath`, donc ces appels compilent tels quels.
+- Dépendances toutes servies par le maven Modrinth. **Piège** : un numéro de version Modrinth peut exister pour plusieurs versions MC (It Takes a Pillage `1.0.3` résout vers la build 1.16.5) — dans ce cas, épingler l'**ID de version** Modrinth.
+
+### API Epic Fight
+| 1.21.1 | 1.20.1 |
+|---|---|
+| `EpicFightEventHooks.Registry.ENTITY_PATCH` | `api.forgeevent.EntityPatchRegistryEvent` (map brute, cf. `EpicFightPatchHelper`) |
+| `RegisterPatchedRenderersEvent.AddEntity` | `api.client.forgeevent.PatchedRenderersEvent.Add` |
+| `registry.entries.EpicFightAttributes` (Holder) | `world.entity.ai.attribute.EpicFightAttributes` (`RegistryObject`, `.get()`) |
+| `registry.entries.EpicFightSounds` | `gameasset.EpicFightSounds` |
+| Constructeurs de patch `XPatch(entity)` | constructeurs **sans argument** |
+| `PartTransformer.triangluatePolygon` public | package-private → réimplémenté dans `ClayGolemMeshBaker.IndexCounter` |
+| `LivingEntityPatch#isMainhandItemValid()` | inexistant (EF teste juste une stack non vide) |
+| `RenderEngine.getInstance()` | `ClientEngine.getInstance().renderEngine` |
+
+`PHumanoidRenderer`, `PatchedLayer`, `SkinnedMesh#draw`, `Meshes`, `AssetAccessor`, `animated_layers` et les trois systèmes datapack sont **identiques** entre les deux versions.
+
+### Modules
+- **ReArm** : pas de version 1.20.1 (mod 1.21.1+) → module et JSON absents de cette branche.
+- **Supplementaries** : le Plunderer n'existe pas en 1.20-3.1.43 → module absent de cette branche.
+- **Eternal Nether → Bygone Nether** : en 1.20.1 le mod est l'original izofar, mod ID `bygonenether`, package `com.izofar.bygonenether.*`. Le sous-package Java est `bygonenether`, le namespace datapack aussi, et les textures vivent sous d'autres chemins (`textures/entity/warped_enderman/`, `textures/entity/wither/`).
+- **It Takes a Pillage** : la continuation Faboslav est Fabric-only en 1.20.1 ; on cible l'original izofar (`com.izofar.takesapillage.*`, même mod ID `takesapillage`). Ses renderers n'utilisent pas de `ModelLayerLocation` custom : Archer/Legioner rebakent `ModelLayers.EVOKER` / `ModelLayers.PILLAGER`, Skirmisher et ClayGolem passent par `XModel.createBodyLayer().bakeRoot()`.
+- **Illager Invasion** : registre `fuzs.illagerinvasion.init.ModRegistry` (et non `ModEntityTypes`), accès `.get()` ; ses `RegistryReference` imposent **Puzzles Lib** sur le compile classpath.
+- **Quark** : source sur la branche `origin/1.20` (`origin/1.20.1/xplat` ne peut pas être checkout sous Windows, un fichier de resources finit par une espace).
+- **Simply More** : la 1.20.1 ajoute la famille `mimicry_<type>` reprenant les archétypes Simply Swords, absente en 1.21.1 → regexes `simplymore:` ajoutées dans les `item_keyword` correspondants.
+- **Simply Swords** : `chompolotl` et `wraithfang` n'existent pas en 1.20.1 → JSON supprimés.
+- **Iron's Spellbooks** : en 3.4.0.11, `boreal_blade`, `decrepit_scythe`, `hellrazor`, `legionnaire_flamberge` et `twilight_gale` n'existent pas encore → JSON supprimés.
+- **Bygone Nether** : pas de `cutlass` en 1.20.1 → JSON supprimé.

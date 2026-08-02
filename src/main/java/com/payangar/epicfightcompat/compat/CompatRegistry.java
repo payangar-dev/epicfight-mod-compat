@@ -2,8 +2,8 @@ package com.payangar.epicfightcompat.compat;
 
 import com.payangar.epicfightcompat.EpicFightCompat;
 import com.payangar.epicfightcompat.compat.blockfactorysbosses.BlockFactorysBossesModule;
+import com.payangar.epicfightcompat.compat.bygonenether.BygoneNetherModule;
 import com.payangar.epicfightcompat.compat.darkerdepths.DarkerDepthsModule;
-import com.payangar.epicfightcompat.compat.eternalnether.EternalNetherModule;
 import com.payangar.epicfightcompat.compat.farmersdelight.FarmersDelightModule;
 import com.payangar.epicfightcompat.compat.guardvillagers.GuardVillagersModule;
 import com.payangar.epicfightcompat.compat.hearthandharvest.HearthAndHarvestModule;
@@ -13,12 +13,10 @@ import com.payangar.epicfightcompat.compat.ittakesapillage.ItTakesAPillageModule
 import com.payangar.epicfightcompat.compat.mowziesmobs.MowziesMobsModule;
 import com.payangar.epicfightcompat.compat.mutantmonsters.MutantMonstersModule;
 import com.payangar.epicfightcompat.compat.quark.QuarkModule;
-import com.payangar.epicfightcompat.compat.rearm.ReArmModule;
 import com.payangar.epicfightcompat.compat.simplymore.SimplyMoreModule;
 import com.payangar.epicfightcompat.compat.simplyswords.SimplySwordsModule;
-import com.payangar.epicfightcompat.compat.supplementaries.SupplementariesModule;
 import com.payangar.epicfightcompat.compat.variantsandventures.VariantsAndVenturesModule;
-import net.neoforged.fml.ModList;
+import net.minecraftforge.fml.ModList;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -27,7 +25,7 @@ public final class CompatRegistry {
     private static final List<CompatModule> MODULES = List.of(
             new VariantsAndVenturesModule(),
             new GuardVillagersModule(),
-            new EternalNetherModule(),
+            new BygoneNetherModule(),
             new IllagerInvasionModule(),
             new ItTakesAPillageModule(),
             new IronsSpellbooksModule(),
@@ -37,8 +35,6 @@ public final class CompatRegistry {
             new DarkerDepthsModule(),
             new QuarkModule(),
             new BlockFactorysBossesModule(),
-            new SupplementariesModule(),
-            new ReArmModule(),
             new FarmersDelightModule(),
             new HearthAndHarvestModule(),
             new MutantMonstersModule()

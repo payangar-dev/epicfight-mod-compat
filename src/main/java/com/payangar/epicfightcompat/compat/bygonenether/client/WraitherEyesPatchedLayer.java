@@ -1,8 +1,8 @@
-package com.payangar.epicfightcompat.compat.eternalnether.client;
+package com.payangar.epicfightcompat.compat.bygonenether.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import fuzs.eternalnether.client.renderer.entity.layers.WitherGlowLayer;
-import fuzs.eternalnether.world.entity.monster.Wraither;
+import com.izofar.bygonenether.client.renderer.layers.WitherGlowLayer;
+import com.izofar.bygonenether.entity.Wraither;
 import net.minecraft.client.model.SkeletonModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -15,7 +15,7 @@ import yesman.epicfight.client.renderer.patched.layer.PatchedLayer;
 import yesman.epicfight.world.capabilities.entitypatch.mob.WitherSkeletonPatch;
 
 /**
- * Mirrors Eternal Nether's {@code WitherGlowLayer}: full-bright eye overlay drawn
+ * Mirrors Bygone Nether's {@code WitherGlowLayer}: full-bright eye overlay drawn
  * only when the Wraither is in its "possessed" state. We draw the eye texture on
  * the EF skeleton mesh so the glow tracks the patched head joint instead of the
  * vanilla model's head.
@@ -24,7 +24,7 @@ public class WraitherEyesPatchedLayer extends PatchedLayer<Wraither, WitherSkele
         SkeletonModel<Wraither>, WitherGlowLayer<Wraither, SkeletonModel<Wraither>>> {
 
     private static final ResourceLocation EYE_TEXTURE =
-            ResourceLocation.fromNamespaceAndPath("eternalnether", "textures/entity/skeleton/wraither_eyes.png");
+            ResourceLocation.fromNamespaceAndPath("bygonenether", "textures/entity/wither/wraither_eyes.png");
     private static final RenderType RENDER_TYPE = RenderType.eyes(EYE_TEXTURE);
 
     private final AssetAccessor<? extends SkinnedMesh> mesh;

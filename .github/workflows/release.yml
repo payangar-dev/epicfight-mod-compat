@@ -44,7 +44,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
+          java-version: 17
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -66,8 +66,8 @@ jobs:
         run: |
           mkdir -p artifacts
           VERSION="${{ steps.version.outputs.version }}"
-          JAR="build/libs/epicfightcompat-${VERSION}-mc1.21.1-neoforge.jar"
-          SOURCES="build/libs/epicfightcompat-${VERSION}-mc1.21.1-neoforge-sources.jar"
+          JAR="build/libs/epicfightcompat-${VERSION}-mc1.20.1-forge.jar"
+          SOURCES="build/libs/epicfightcompat-${VERSION}-mc1.20.1-forge-sources.jar"
           cp "$JAR" artifacts/
           if [ -f "$SOURCES" ]; then cp "$SOURCES" artifacts/; fi
           cp changelog.txt artifacts/
@@ -85,8 +85,8 @@ jobs:
           name: Epic Fight Compat v${{ steps.version.outputs.version }}
           body_path: artifacts/changelog.txt
           files: |
-            artifacts/epicfightcompat-${{ steps.version.outputs.version }}-mc1.21.1-neoforge.jar
-            artifacts/epicfightcompat-${{ steps.version.outputs.version }}-mc1.21.1-neoforge-sources.jar
+            artifacts/epicfightcompat-${{ steps.version.outputs.version }}-mc1.20.1-forge.jar
+            artifacts/epicfightcompat-${{ steps.version.outputs.version }}-mc1.20.1-forge-sources.jar
 
   publish-modrinth:
     needs: build
@@ -104,13 +104,13 @@ jobs:
         with:
           modrinth-id: ${{ vars.MODRINTH_ID }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          files: artifacts/epicfightcompat-${{ needs.build.outputs.version }}-mc1.21.1-neoforge.jar
-          name: Epic Fight Compat ${{ needs.build.outputs.version }} (NeoForge)
-          version: ${{ needs.build.outputs.version }}+neoforge
+          files: artifacts/epicfightcompat-${{ needs.build.outputs.version }}-mc1.20.1-forge.jar
+          name: Epic Fight Compat ${{ needs.build.outputs.version }} (Forge)
+          version: ${{ needs.build.outputs.version }}+forge
           version-type: release
-          loaders: neoforge
-          game-versions: 1.21.1
-          java: 21
+          loaders: forge
+          game-versions: 1.20.1
+          java: 17
           changelog-file: artifacts/changelog.txt
           dependencies: |
             epic-fight(required)
@@ -131,13 +131,13 @@ jobs:
         with:
           curseforge-id: ${{ vars.CURSEFORGE_ID }}
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
-          files: artifacts/epicfightcompat-${{ needs.build.outputs.version }}-mc1.21.1-neoforge.jar
-          name: Epic Fight Compat ${{ needs.build.outputs.version }} (NeoForge)
-          version: ${{ needs.build.outputs.version }}+neoforge
+          files: artifacts/epicfightcompat-${{ needs.build.outputs.version }}-mc1.20.1-forge.jar
+          name: Epic Fight Compat ${{ needs.build.outputs.version }} (Forge)
+          version: ${{ needs.build.outputs.version }}+forge
           version-type: release
-          loaders: neoforge
-          game-versions: 1.21.1
-          java: 21
+          loaders: forge
+          game-versions: 1.20.1
+          java: 17
           changelog-file: artifacts/changelog.txt
           dependencies: |
             epic-fight(required)

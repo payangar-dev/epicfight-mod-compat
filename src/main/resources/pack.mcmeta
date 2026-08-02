@@ -1,6 +1,6 @@
 {
   "pack": {
     "description": "${display_name} resources",
-    "pack_format": 34
+    "pack_format": 15
   }
 }

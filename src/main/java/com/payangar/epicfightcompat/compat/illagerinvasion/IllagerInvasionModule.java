@@ -1,6 +1,7 @@
 package com.payangar.epicfightcompat.compat.illagerinvasion;
 
 import com.payangar.epicfightcompat.compat.CompatModule;
+import com.payangar.epicfightcompat.compat.EpicFightPatchHelper;
 import com.payangar.epicfightcompat.compat.EpicFightAttributeHelper;
 import com.payangar.epicfightcompat.compat.illagerinvasion.client.PAlchemistRenderer;
 import com.payangar.epicfightcompat.compat.illagerinvasion.client.PArchivistRenderer;
@@ -14,7 +15,7 @@ import com.payangar.epicfightcompat.compat.illagerinvasion.client.PNecromancerRe
 import com.payangar.epicfightcompat.compat.illagerinvasion.client.PProvokerRenderer;
 import com.payangar.epicfightcompat.compat.illagerinvasion.client.PSorcererRenderer;
 import com.payangar.epicfightcompat.compat.illagerinvasion.client.PSurrenderedRenderer;
-import fuzs.illagerinvasion.init.ModEntityTypes;
+import fuzs.illagerinvasion.init.ModRegistry;
 import fuzs.illagerinvasion.world.entity.monster.Alchemist;
 import fuzs.illagerinvasion.world.entity.monster.Archivist;
 import fuzs.illagerinvasion.world.entity.monster.Basher;
@@ -27,11 +28,11 @@ import fuzs.illagerinvasion.world.entity.monster.Provoker;
 import fuzs.illagerinvasion.world.entity.monster.Sorcerer;
 import fuzs.illagerinvasion.world.entity.monster.Surrendered;
 import net.minecraft.world.entity.EntityType;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
-import yesman.epicfight.api.client.event.types.registry.RegisterPatchedRenderersEvent;
-import yesman.epicfight.api.event.types.registry.EntityPatchRegistryEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.event.entity.EntityAttributeModificationEvent;
+import yesman.epicfight.api.client.forgeevent.PatchedRenderersEvent;
+import yesman.epicfight.api.forgeevent.EntityPatchRegistryEvent;
 import yesman.epicfight.gameasset.Armatures;
 import yesman.epicfight.world.capabilities.entitypatch.mob.EvokerPatch;
 import yesman.epicfight.world.capabilities.entitypatch.mob.SkeletonPatch;
@@ -42,7 +43,7 @@ import yesman.epicfight.world.capabilities.entitypatch.mob.SkeletonPatch;
  * overwrites the patched renderers we register here, stripping the custom layers
  * (Necromancer swirl, Archivist book) and the baked meshes (Sorcerer hat,
  * Firecaller staff, Alchemist brim, Inquisitor armor, Invoker robe). Same
- * rationale as {@code VariantsAndVenturesModule} / {@code EternalNetherModule}.
+ * rationale as {@code VariantsAndVenturesModule} / {@code BygoneNetherModule}.
  *
  * <p>Patch mapping:
  * <ul>
@@ -75,78 +76,78 @@ public final class IllagerInvasionModule implements CompatModule {
 
     @Override
     public void registerAttributes(EntityAttributeModificationEvent event) {
-        EpicFightAttributeHelper.humanoid(ModEntityTypes.BASHER_ENTITY_TYPE.value(), event);
-        EpicFightAttributeHelper.humanoid(ModEntityTypes.MARAUDER_ENTITY_TYPE.value(), event);
-        EpicFightAttributeHelper.humanoid(ModEntityTypes.PROVOKER_ENTITY_TYPE.value(), event);
-        EpicFightAttributeHelper.humanoid(ModEntityTypes.ARCHIVIST_ENTITY_TYPE.value(), event);
-        EpicFightAttributeHelper.humanoid(ModEntityTypes.NECROMANCER_ENTITY_TYPE.value(), event);
-        EpicFightAttributeHelper.humanoid(ModEntityTypes.SORCERER_ENTITY_TYPE.value(), event);
-        EpicFightAttributeHelper.humanoid(ModEntityTypes.FIRECALLER_ENTITY_TYPE.value(), event);
-        EpicFightAttributeHelper.humanoid(ModEntityTypes.ALCHEMIST_ENTITY_TYPE.value(), event);
-        EpicFightAttributeHelper.humanoid(ModEntityTypes.INQUISITOR_ENTITY_TYPE.value(), event);
-        EpicFightAttributeHelper.humanoid(ModEntityTypes.INVOKER_ENTITY_TYPE.value(), event);
-        EpicFightAttributeHelper.humanoid(ModEntityTypes.SURRENDERED_ENTITY_TYPE.value(), event);
+        EpicFightAttributeHelper.humanoid(ModRegistry.BASHER_ENTITY_TYPE.get(), event);
+        EpicFightAttributeHelper.humanoid(ModRegistry.MARAUDER_ENTITY_TYPE.get(), event);
+        EpicFightAttributeHelper.humanoid(ModRegistry.PROVOKER_ENTITY_TYPE.get(), event);
+        EpicFightAttributeHelper.humanoid(ModRegistry.ARCHIVIST_ENTITY_TYPE.get(), event);
+        EpicFightAttributeHelper.humanoid(ModRegistry.NECROMANCER_ENTITY_TYPE.get(), event);
+        EpicFightAttributeHelper.humanoid(ModRegistry.SORCERER_ENTITY_TYPE.get(), event);
+        EpicFightAttributeHelper.humanoid(ModRegistry.FIRECALLER_ENTITY_TYPE.get(), event);
+        EpicFightAttributeHelper.humanoid(ModRegistry.ALCHEMIST_ENTITY_TYPE.get(), event);
+        EpicFightAttributeHelper.humanoid(ModRegistry.INQUISITOR_ENTITY_TYPE.get(), event);
+        EpicFightAttributeHelper.humanoid(ModRegistry.INVOKER_ENTITY_TYPE.get(), event);
+        EpicFightAttributeHelper.humanoid(ModRegistry.SURRENDERED_ENTITY_TYPE.get(), event);
         EpicFightAttributeHelper.humanoid(EntityType.ILLUSIONER, event);
     }
 
     @Override
     public void registerEntityPatches(EntityPatchRegistryEvent event) {
-        EntityType<Basher> basher = ModEntityTypes.BASHER_ENTITY_TYPE.value();
-        EntityType<Marauder> marauder = ModEntityTypes.MARAUDER_ENTITY_TYPE.value();
-        EntityType<Provoker> provoker = ModEntityTypes.PROVOKER_ENTITY_TYPE.value();
-        EntityType<Archivist> archivist = ModEntityTypes.ARCHIVIST_ENTITY_TYPE.value();
-        EntityType<Necromancer> necromancer = ModEntityTypes.NECROMANCER_ENTITY_TYPE.value();
-        EntityType<Sorcerer> sorcerer = ModEntityTypes.SORCERER_ENTITY_TYPE.value();
-        EntityType<Firecaller> firecaller = ModEntityTypes.FIRECALLER_ENTITY_TYPE.value();
-        EntityType<Alchemist> alchemist = ModEntityTypes.ALCHEMIST_ENTITY_TYPE.value();
-        EntityType<Inquisitor> inquisitor = ModEntityTypes.INQUISITOR_ENTITY_TYPE.value();
-        EntityType<Invoker> invoker = ModEntityTypes.INVOKER_ENTITY_TYPE.value();
-        EntityType<Surrendered> surrendered = ModEntityTypes.SURRENDERED_ENTITY_TYPE.value();
+        EntityType<Basher> basher = ModRegistry.BASHER_ENTITY_TYPE.get();
+        EntityType<Marauder> marauder = ModRegistry.MARAUDER_ENTITY_TYPE.get();
+        EntityType<Provoker> provoker = ModRegistry.PROVOKER_ENTITY_TYPE.get();
+        EntityType<Archivist> archivist = ModRegistry.ARCHIVIST_ENTITY_TYPE.get();
+        EntityType<Necromancer> necromancer = ModRegistry.NECROMANCER_ENTITY_TYPE.get();
+        EntityType<Sorcerer> sorcerer = ModRegistry.SORCERER_ENTITY_TYPE.get();
+        EntityType<Firecaller> firecaller = ModRegistry.FIRECALLER_ENTITY_TYPE.get();
+        EntityType<Alchemist> alchemist = ModRegistry.ALCHEMIST_ENTITY_TYPE.get();
+        EntityType<Inquisitor> inquisitor = ModRegistry.INQUISITOR_ENTITY_TYPE.get();
+        EntityType<Invoker> invoker = ModRegistry.INVOKER_ENTITY_TYPE.get();
+        EntityType<Surrendered> surrendered = ModRegistry.SURRENDERED_ENTITY_TYPE.get();
 
-        event.registerEntityPatch(basher, BipedIdleVindicatorPatch::new);
-        event.registerEntityPatch(marauder, BipedIdleVindicatorPatch::new);
-        event.registerEntityPatch(provoker, BipedIdleEvokerPatch::new);
-        event.registerEntityPatch(archivist, EvokerPatch::new);
-        event.registerEntityPatch(necromancer, BipedIdleEvokerPatch::new);
-        event.registerEntityPatch(sorcerer, EvokerPatch::new);
-        event.registerEntityPatch(firecaller, BipedIdleEvokerPatch::new);
-        event.registerEntityPatch(alchemist, BipedIdleVindicatorPatch::new);
-        event.registerEntityPatch(inquisitor, BipedIdleVindicatorPatch::new);
-        event.registerEntityPatch(invoker, EvokerPatch::new);
-        event.registerEntityPatch(surrendered, SkeletonPatch::new);
-        event.registerEntityPatch(EntityType.ILLUSIONER, EvokerPatch::new);
+        EpicFightPatchHelper.registerEntityPatch(event, basher, BipedIdleVindicatorPatch::new);
+        EpicFightPatchHelper.registerEntityPatch(event, marauder, BipedIdleVindicatorPatch::new);
+        EpicFightPatchHelper.registerEntityPatch(event, provoker, BipedIdleEvokerPatch::new);
+        EpicFightPatchHelper.registerEntityPatch(event, archivist, EvokerPatch::new);
+        EpicFightPatchHelper.registerEntityPatch(event, necromancer, BipedIdleEvokerPatch::new);
+        EpicFightPatchHelper.registerEntityPatch(event, sorcerer, EvokerPatch::new);
+        EpicFightPatchHelper.registerEntityPatch(event, firecaller, BipedIdleEvokerPatch::new);
+        EpicFightPatchHelper.registerEntityPatch(event, alchemist, BipedIdleVindicatorPatch::new);
+        EpicFightPatchHelper.registerEntityPatch(event, inquisitor, BipedIdleVindicatorPatch::new);
+        EpicFightPatchHelper.registerEntityPatch(event, invoker, EvokerPatch::new);
+        EpicFightPatchHelper.registerEntityPatch(event, surrendered, SkeletonPatch::new);
+        EpicFightPatchHelper.registerEntityPatch(event, EntityType.ILLUSIONER, EvokerPatch::new);
     }
 
     @Override
     public void registerArmatures() {
-        Armatures.registerEntityTypeArmature(ModEntityTypes.BASHER_ENTITY_TYPE.value(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(ModEntityTypes.MARAUDER_ENTITY_TYPE.value(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(ModEntityTypes.PROVOKER_ENTITY_TYPE.value(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(ModEntityTypes.ARCHIVIST_ENTITY_TYPE.value(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(ModEntityTypes.NECROMANCER_ENTITY_TYPE.value(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(ModEntityTypes.SORCERER_ENTITY_TYPE.value(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(ModEntityTypes.FIRECALLER_ENTITY_TYPE.value(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(ModEntityTypes.ALCHEMIST_ENTITY_TYPE.value(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(ModEntityTypes.INQUISITOR_ENTITY_TYPE.value(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(ModEntityTypes.INVOKER_ENTITY_TYPE.value(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(ModEntityTypes.SURRENDERED_ENTITY_TYPE.value(), Armatures.SKELETON);
+        Armatures.registerEntityTypeArmature(ModRegistry.BASHER_ENTITY_TYPE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(ModRegistry.MARAUDER_ENTITY_TYPE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(ModRegistry.PROVOKER_ENTITY_TYPE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(ModRegistry.ARCHIVIST_ENTITY_TYPE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(ModRegistry.NECROMANCER_ENTITY_TYPE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(ModRegistry.SORCERER_ENTITY_TYPE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(ModRegistry.FIRECALLER_ENTITY_TYPE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(ModRegistry.ALCHEMIST_ENTITY_TYPE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(ModRegistry.INQUISITOR_ENTITY_TYPE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(ModRegistry.INVOKER_ENTITY_TYPE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(ModRegistry.SURRENDERED_ENTITY_TYPE.get(), Armatures.SKELETON);
         Armatures.registerEntityTypeArmature(EntityType.ILLUSIONER, Armatures.BIPED);
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public void registerPatchedRenderers(RegisterPatchedRenderersEvent.AddEntity event) {
-        EntityType<Basher> basher = ModEntityTypes.BASHER_ENTITY_TYPE.value();
-        EntityType<Marauder> marauder = ModEntityTypes.MARAUDER_ENTITY_TYPE.value();
-        EntityType<Provoker> provoker = ModEntityTypes.PROVOKER_ENTITY_TYPE.value();
-        EntityType<Archivist> archivist = ModEntityTypes.ARCHIVIST_ENTITY_TYPE.value();
-        EntityType<Necromancer> necromancer = ModEntityTypes.NECROMANCER_ENTITY_TYPE.value();
-        EntityType<Sorcerer> sorcerer = ModEntityTypes.SORCERER_ENTITY_TYPE.value();
-        EntityType<Firecaller> firecaller = ModEntityTypes.FIRECALLER_ENTITY_TYPE.value();
-        EntityType<Alchemist> alchemist = ModEntityTypes.ALCHEMIST_ENTITY_TYPE.value();
-        EntityType<Inquisitor> inquisitor = ModEntityTypes.INQUISITOR_ENTITY_TYPE.value();
-        EntityType<Invoker> invoker = ModEntityTypes.INVOKER_ENTITY_TYPE.value();
-        EntityType<Surrendered> surrendered = ModEntityTypes.SURRENDERED_ENTITY_TYPE.value();
+    public void registerPatchedRenderers(PatchedRenderersEvent.Add event) {
+        EntityType<Basher> basher = ModRegistry.BASHER_ENTITY_TYPE.get();
+        EntityType<Marauder> marauder = ModRegistry.MARAUDER_ENTITY_TYPE.get();
+        EntityType<Provoker> provoker = ModRegistry.PROVOKER_ENTITY_TYPE.get();
+        EntityType<Archivist> archivist = ModRegistry.ARCHIVIST_ENTITY_TYPE.get();
+        EntityType<Necromancer> necromancer = ModRegistry.NECROMANCER_ENTITY_TYPE.get();
+        EntityType<Sorcerer> sorcerer = ModRegistry.SORCERER_ENTITY_TYPE.get();
+        EntityType<Firecaller> firecaller = ModRegistry.FIRECALLER_ENTITY_TYPE.get();
+        EntityType<Alchemist> alchemist = ModRegistry.ALCHEMIST_ENTITY_TYPE.get();
+        EntityType<Inquisitor> inquisitor = ModRegistry.INQUISITOR_ENTITY_TYPE.get();
+        EntityType<Invoker> invoker = ModRegistry.INVOKER_ENTITY_TYPE.get();
+        EntityType<Surrendered> surrendered = ModRegistry.SURRENDERED_ENTITY_TYPE.get();
 
         event.addPatchedEntityRenderer(basher, entityType -> new PBasherRenderer(event.getContext(), entityType));
         event.addPatchedEntityRenderer(marauder, entityType -> new PMarauderRenderer(event.getContext(), entityType));

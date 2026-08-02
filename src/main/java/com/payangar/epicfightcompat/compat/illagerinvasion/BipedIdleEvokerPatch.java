@@ -21,9 +21,7 @@ import yesman.epicfight.world.capabilities.entitypatch.mob.EvokerPatch;
  * the evoker arm-raise animation when {@code isCastingSpell()} fires.
  */
 public class BipedIdleEvokerPatch<T extends SpellcasterIllager> extends EvokerPatch<T> {
-    public BipedIdleEvokerPatch(T original) {
-        super(original);
-    }
+    public BipedIdleEvokerPatch() {}
 
     @Override
     public void initAnimator(Animator animator) {

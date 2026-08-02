@@ -1,6 +1,6 @@
-package com.payangar.epicfightcompat.compat.eternalnether.client;
+package com.payangar.epicfightcompat.compat.bygonenether.client;
 
-import fuzs.eternalnether.client.model.PiglinHunterModel;
+import com.izofar.bygonenether.client.model.PiglinHunterModel;
 import com.payangar.epicfightcompat.compat.client.BakedMeshAccessor;
 import net.minecraft.client.model.PiglinModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

@@ -1,7 +1,7 @@
-package com.payangar.epicfightcompat.compat.eternalnether.client;
+package com.payangar.epicfightcompat.compat.bygonenether.client;
 
-import fuzs.eternalnether.client.renderer.entity.layers.ModCarriedBlockLayer;
-import fuzs.eternalnether.client.renderer.entity.layers.ModEnderEyesLayer;
+import com.izofar.bygonenether.client.renderer.layers.ModCarriedBlockLayer;
+import com.izofar.bygonenether.client.renderer.layers.ModEnderEyesLayer;
 import net.minecraft.client.model.EndermanModel;
 import net.minecraft.client.renderer.entity.EndermanRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -43,7 +43,7 @@ public class PWarpedEnderManRenderer extends PatchedLivingEntityRenderer<EnderMa
         EndermanModel<EnderMan>, EndermanRenderer, EndermanMesh> {
 
     private static final ResourceLocation EYE_TEXTURE =
-            ResourceLocation.fromNamespaceAndPath("eternalnether", "textures/entity/enderman/warped_enderman_eyes.png");
+            ResourceLocation.fromNamespaceAndPath("bygonenether", "textures/entity/warped_enderman/warped_enderman_eyes.png");
 
     public PWarpedEnderManRenderer(EntityRendererProvider.Context context, EntityType<?> entityType) {
         super(context, entityType);

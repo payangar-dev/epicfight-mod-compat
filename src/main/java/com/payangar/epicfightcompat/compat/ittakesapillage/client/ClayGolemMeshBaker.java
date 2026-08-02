@@ -2,8 +2,9 @@ package com.payangar.epicfightcompat.compat.ittakesapillage.client;
 
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
-import com.izofar.takesapillage.common.init.ItTakesPillageEntityModelLayers;
+import com.izofar.takesapillage.client.model.ClayGolemModel;
 import com.mojang.blaze3d.vertex.PoseStack;
+import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelPart;
@@ -15,7 +16,6 @@ import org.joml.Vector4f;
 import yesman.epicfight.api.client.model.MeshPartDefinition;
 import yesman.epicfight.api.client.model.SingleGroupVertexBuilder;
 import yesman.epicfight.api.client.model.SkinnedMesh;
-import yesman.epicfight.api.client.model.transformer.HumanoidModelTransformer.PartTransformer;
 import yesman.epicfight.api.client.model.transformer.VanillaModelTransformer.VanillaMeshPartDefinition;
 import yesman.epicfight.api.model.Armature;
 import yesman.epicfight.api.utils.math.QuaternionUtils;
@@ -78,7 +78,7 @@ public final class ClayGolemMeshBaker {
     private ClayGolemMeshBaker() {}
 
     public static SkinnedMesh bake(EntityModelSet modelSet) {
-        ModelPart root = modelSet.bakeLayer(ItTakesPillageEntityModelLayers.CLAY_GOLEM);
+        ModelPart root = ClayGolemModel.createBodyLayer().bakeRoot();
         Armature armature = Armatures.IRON_GOLEM.get();
 
         int headId = armature.searchJointByName("Head").getId();
@@ -94,7 +94,7 @@ public final class ClayGolemMeshBaker {
 
         List<SingleGroupVertexBuilder> vertices = Lists.newArrayList();
         Map<MeshPartDefinition, IntList> indices = Maps.newHashMap();
-        PartTransformer.IndexCounter counter = new PartTransformer.IndexCounter();
+        IndexCounter counter = new IndexCounter();
 
         PoseStack poseStack = new PoseStack();
         poseStack.mulPose(QuaternionUtils.YP.rotationDegrees(180.0F));
@@ -114,7 +114,7 @@ public final class ClayGolemMeshBaker {
     private static void bakeRigidPart(PoseStack poseStack, String name, ModelPart part, int jointId,
                                        List<SingleGroupVertexBuilder> vertices,
                                        Map<MeshPartDefinition, IntList> indices,
-                                       PartTransformer.IndexCounter counter) {
+                                       IndexCounter counter) {
         PartPose initialPose = part.getInitialPose();
         poseStack.pushPose();
         poseStack.translate(initialPose.x, initialPose.y, initialPose.z);
@@ -135,7 +135,7 @@ public final class ClayGolemMeshBaker {
                                        int upperJoint, int lowerJoint, float yClipCoord,
                                        List<SingleGroupVertexBuilder> vertices,
                                        Map<MeshPartDefinition, IntList> indices,
-                                       PartTransformer.IndexCounter counter) {
+                                       IndexCounter counter) {
         PartPose initialPose = part.getInitialPose();
         poseStack.pushPose();
         poseStack.translate(initialPose.x, initialPose.y, initialPose.z);
@@ -155,7 +155,7 @@ public final class ClayGolemMeshBaker {
     private static void bakeQuad(PoseStack poseStack, MeshPartDefinition partDef, ModelPart.Cube cube,
                                   int jointId, List<SingleGroupVertexBuilder> vertices,
                                   Map<MeshPartDefinition, IntList> indices,
-                                  PartTransformer.IndexCounter counter) {
+                                  IndexCounter counter) {
         for (ModelPart.Polygon quad : cube.polygons) {
             Vector3f norm = new Vector3f(quad.normal);
             norm.mul(poseStack.last().normal());
@@ -167,7 +167,7 @@ public final class ClayGolemMeshBaker {
                 emitVertex(vertices, pos.x(), pos.y(), pos.z(), norm, vertex.u, vertex.v, jointId);
             }
 
-            PartTransformer.triangluatePolygon(indices, partDef, counter);
+            counter.triangulate(indices, partDef);
         }
     }
 
@@ -182,7 +182,7 @@ public final class ClayGolemMeshBaker {
                                            int upperJoint, int lowerJoint, float yClipCoord,
                                            List<SingleGroupVertexBuilder> vertices,
                                            Map<MeshPartDefinition, IntList> indices,
-                                           PartTransformer.IndexCounter counter) {
+                                           IndexCounter counter) {
         Matrix4f matrix = poseStack.last().pose();
 
         // Pre-pass: compute world-space cube extent and sample a UV at clip y.
@@ -240,7 +240,7 @@ public final class ClayGolemMeshBaker {
                 emitVertex(vertices, p1.x(), p1.y(), p1.z(), norm, u1, v1, jointId);
                 emitVertex(vertices, p2.x(), p2.y(), p2.z(), norm, u2, v2, jointId);
                 emitVertex(vertices, p3.x(), p3.y(), p3.z(), norm, u3, v3, jointId);
-                PartTransformer.triangluatePolygon(indices, partDef, counter);
+                counter.triangulate(indices, partDef);
                 continue;
             }
 
@@ -266,13 +266,13 @@ public final class ClayGolemMeshBaker {
             emitVertex(vertices, p1.x(), p1.y(), p1.z(), norm, u1, v1, upperId);
             emitVertex(vertices, clip12.x(), clip12.y(), clip12.z(), norm, clipU12, clipV12, upperId);
             emitVertex(vertices, clip03.x(), clip03.y(), clip03.z(), norm, clipU03, clipV03, upperId);
-            PartTransformer.triangluatePolygon(indices, partDef, counter);
+            counter.triangulate(indices, partDef);
 
             emitVertex(vertices, clip03.x(), clip03.y(), clip03.z(), norm, clipU03, clipV03, lowerId);
             emitVertex(vertices, clip12.x(), clip12.y(), clip12.z(), norm, clipU12, clipV12, lowerId);
             emitVertex(vertices, p2.x(), p2.y(), p2.z(), norm, u2, v2, lowerId);
             emitVertex(vertices, p3.x(), p3.y(), p3.z(), norm, u3, v3, lowerId);
-            PartTransformer.triangluatePolygon(indices, partDef, counter);
+            counter.triangulate(indices, partDef);
         }
 
         if (clipInsideCube && sampledCapUV) {
@@ -289,7 +289,7 @@ public final class ClayGolemMeshBaker {
      */
     private static void emitCutPlaneCaps(List<SingleGroupVertexBuilder> vertices,
                                           Map<MeshPartDefinition, IntList> indices,
-                                          MeshPartDefinition partDef, PartTransformer.IndexCounter counter,
+                                          MeshPartDefinition partDef, IndexCounter counter,
                                           float xMin, float xMax, float zMin, float zMax, float y,
                                           int upperJoint, int lowerJoint, float u, float v) {
         Vector3f downNormal = new Vector3f(0.0F, -1.0F, 0.0F);
@@ -306,7 +306,7 @@ public final class ClayGolemMeshBaker {
 
     private static void emitCapQuad(List<SingleGroupVertexBuilder> vertices,
                                      Map<MeshPartDefinition, IntList> indices,
-                                     MeshPartDefinition partDef, PartTransformer.IndexCounter counter,
+                                     MeshPartDefinition partDef, IndexCounter counter,
                                      float xMin, float xMax, float zMin, float zMax, float y,
                                      Vector3f normal, float u, float v, int jointId, boolean reverseWinding) {
         if (reverseWinding) {
@@ -320,7 +320,7 @@ public final class ClayGolemMeshBaker {
             emitVertex(vertices, xMax, y, zMax, normal, u, v, jointId);
             emitVertex(vertices, xMax, y, zMin, normal, u, v, jointId);
         }
-        PartTransformer.triangluatePolygon(indices, partDef, counter);
+        counter.triangulate(indices, partDef);
     }
 
     private static Vector3f transformedPos(ModelPart.Vertex vertex, Matrix4f matrix) {
@@ -345,5 +345,30 @@ public final class ClayGolemMeshBaker {
                 .setEffectiveJointIDs(new Vec3f(jointId, 0, 0))
                 .setEffectiveJointWeights(new Vec3f(1.0F, 0.0F, 0.0F))
                 .setEffectiveJointNumber(1));
+    }
+
+    /**
+     * Epic Fight keeps {@code PartTransformer.triangluatePolygon} and its
+     * {@code IndexCounter} package-private on 1.20.1, so the quad-to-triangle
+     * index layout is reproduced here: corners are emitted as (0, 1, 3, 3, 1, 2),
+     * each repeated three times because the mesh stores one index per vertex
+     * attribute, then the base advances by one quad.
+     */
+    private static final class IndexCounter {
+        private static final int[] CORNERS = {0, 1, 3, 3, 1, 2};
+
+        private int base;
+
+        void triangulate(Map<MeshPartDefinition, IntList> indices, MeshPartDefinition partDefinition) {
+            IntList list = indices.computeIfAbsent(partDefinition, key -> new IntArrayList());
+
+            for (int corner : CORNERS) {
+                for (int i = 0; i < 3; i++) {
+                    list.add(this.base + corner);
+                }
+            }
+
+            this.base += 4;
+        }
     }
 }

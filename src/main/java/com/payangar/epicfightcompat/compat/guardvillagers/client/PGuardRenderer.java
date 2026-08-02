@@ -11,11 +11,11 @@ import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
-import tallestegg.guardvillagers.GuardVillagers;
+import tallestegg.guardvillagers.client.GuardClientEvents;
 import tallestegg.guardvillagers.client.models.GuardModel;
 import tallestegg.guardvillagers.client.renderer.GuardRenderer;
 import tallestegg.guardvillagers.client.renderer.GuardRenderer.GuardVariantLayer;
-import tallestegg.guardvillagers.common.entities.Guard;
+import tallestegg.guardvillagers.entities.Guard;
 import yesman.epicfight.api.asset.AssetAccessor;
 import yesman.epicfight.api.client.model.SkinnedMesh;
 import yesman.epicfight.api.client.model.transformer.HumanoidModelBaker;
@@ -43,9 +43,9 @@ import yesman.epicfight.client.renderer.patched.layer.PatchedHeadLayer;
  * doubles every cube (nose, hat band, sleeves, …).
  */
 public class PGuardRenderer extends PatchedLivingEntityRenderer<Guard, GuardPatch, HumanoidModel<Guard>, GuardRenderer, SkinnedMesh> {
-    /** Matches {@code GuardClientEvents.GUARD} -- avoids loading that class to keep things lean. */
-    private static final ModelLayerLocation GUARD_LAYER =
-            new ModelLayerLocation(ResourceLocation.withDefaultNamespace("modded/" + GuardVillagers.MODID + "/guard"), "main");
+    // Guard Villagers exposes its own ModelLayerLocations on 1.20.1; reusing them
+    // keeps us aligned with whatever ids the mod registers.
+    private static final ModelLayerLocation GUARD_LAYER = GuardClientEvents.GUARD;
 
     private final AssetAccessor<SkinnedMesh> mesh;
 

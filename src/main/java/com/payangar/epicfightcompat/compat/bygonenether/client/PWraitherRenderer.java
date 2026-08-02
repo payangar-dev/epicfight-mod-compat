@@ -1,7 +1,7 @@
-package com.payangar.epicfightcompat.compat.eternalnether.client;
+package com.payangar.epicfightcompat.compat.bygonenether.client;
 
-import fuzs.eternalnether.client.renderer.entity.layers.WitherGlowLayer;
-import fuzs.eternalnether.world.entity.monster.Wraither;
+import com.izofar.bygonenether.client.renderer.layers.WitherGlowLayer;
+import com.izofar.bygonenether.entity.Wraither;
 import net.minecraft.client.model.SkeletonModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
